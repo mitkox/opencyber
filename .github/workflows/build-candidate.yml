@@ -143,7 +143,7 @@ jobs:
         scripts/generate-license-bundle.sh opencyber:candidate "$RUNNER_TEMP/evidence" "$PLATFORM"
       env:
         PLATFORM: ${{ matrix.platform }}
-    - uses: anchore/sbom-action/download-syft@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c
+    - uses: anchore/sbom-action/download-syft@dfcb83b97731532d72be422cbc51ee64adb6fd56
     - name: Exact candidate SBOM and license gates
       run: |
         scripts/generate-sbom.sh docker:opencyber:candidate "$RUNNER_TEMP/evidence" "$PLATFORM"
