@@ -143,6 +143,8 @@ jobs:
         exit-code: '1'
         format: json
         output: trivy.json
+        trivyignores: .trivyignore
+        version: v0.76.2
     - name: Capture and match actual corresponding source
       run: |
         docker buildx build --platform "$PLATFORM" --target corresponding-source --output "type=local,dest=$RUNNER_TEMP/source-capture" .
