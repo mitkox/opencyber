@@ -55,7 +55,10 @@ jobs:
     - name: Bootstrap harmless content, then verify private visibility
       run: |
         sudo apt-get update && sudo apt-get install -y skopeo
-        if ! gh api "orgs/${STAGING_NAME%/*}/packages/container/${STAGING_NAME#*/}" > /tmp/staging-package.json; then
+        # The staging owner can be a user namespace (mitkox), not only an
+        # organization. Try both before deciding the package is absent.
+        if ! gh api "users/${STAGING_NAME%/*}/packages/container/${STAGING_NAME#*/}" > /tmp/staging-package.json 2>/dev/null \
+           && ! gh api "orgs/${STAGING_NAME%/*}/packages/container/${STAGING_NAME#*/}" > /tmp/staging-package.json 2>/dev/null; then
           printf 'FROM scratch\nLABEL org.opencontainers.image.source=https://github.com/mitkox/opencyber\nLABEL com.opencyber.staging-bootstrap=true\n' | docker build -t "${REGISTRY}/${STAGING_NAME}:bootstrap" -
           docker push "${REGISTRY}/${STAGING_NAME}:bootstrap"
         fi
