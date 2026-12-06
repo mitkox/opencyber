@@ -27,7 +27,7 @@ permissions:
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: mitkox/opencyber
-  STAGING_NAME: mitkox/opencyber-beta-candidates
+  STAGING_NAME: mitkox/opencyber-beta-candidates-v2
 jobs:
   prepare:
     runs-on: ubuntu-24.04
