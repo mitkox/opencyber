@@ -62,6 +62,10 @@ jobs:
           printf 'FROM scratch\nLABEL org.opencontainers.image.source=https://github.com/mitkox/opencyber\nLABEL com.opencyber.staging-bootstrap=true\n' | docker build -t "${REGISTRY}/${STAGING_NAME}:bootstrap" -
           docker push "${REGISTRY}/${STAGING_NAME}:bootstrap"
         fi
+        # A newly created package inherits the public repository's visibility.
+        # Force the staging package private before the anonymous probe.
+        gh api --method PATCH "users/${STAGING_NAME%/*}/packages/container/${STAGING_NAME#*/}" \
+          -f visibility=private >/dev/null
         python3 scripts/release-gate.py staging "$STAGING_NAME" "${REGISTRY}/${STAGING_NAME}:bootstrap"
       env:
         GH_TOKEN: ${{ github.token }}
