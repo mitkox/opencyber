@@ -295,8 +295,9 @@ the pull request resolves it.
 
 `main` is protected: a pull request needs one approving review, the last push
 must be approved, review threads must be resolved, and stale reviews are
-dismissed on a new push. Required status checks come from the CI workflow.
-Do not bypass or describe those rules as optional.
+dismissed on a new push. CI checks are expected to pass; the current ruleset
+does not list required status checks. Do not bypass or describe those rules as
+optional.
 
 Small documentation fixes may be merged with a lighter review, but they still
 need a sign-off and must not introduce claims that the code does not support.

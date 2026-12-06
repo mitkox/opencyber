@@ -93,15 +93,16 @@ states what is actually enforced:
 
 | Component | Audited version | Upstream | Declared license | Current status |
 | --- | --- | --- | --- | --- |
-| OpenCyber Harness | 0.5.0 | <https://github.com/mitkox/opencyber> | Apache-2.0 | Independently written project source |
-| MCP Python SDK | Python SDK (`mcp>=2.3,<3` declared; exact version in SBOM) | <https://github.com/modelcontextprotocol/python-sdk> | MIT | Notice required |
-| Playwright for Python | 1.64.1 | <https://github.com/microsoft/playwright-python> | Apache-2.0 | Notice required |
-| Requests | Kali package (`requests>=2.31` declared; exact version in SBOM) | <https://github.com/psf/requests> | Apache-2.0 | Notice required |
+| OpenCyber Harness | 1.0.0-beta.2 | <https://github.com/mitkox/opencyber> | Apache-2.0 | Independently written project source |
+| MCP Python SDK | `mcp==2.3.0` in the image (`mcp>=2.3,<3` declared) | <https://github.com/modelcontextprotocol/python-sdk> | MIT | Notice required |
+| Playwright for Python | 1.65.1 | <https://github.com/microsoft/playwright-python> | Apache-2.0 | Notice required |
+| Requests | `requests==2.34.2` in the image (`requests>=2.31` declared) | <https://github.com/psf/requests> | Apache-2.0 | Notice required |
 | angr | 10.0.0 | <https://github.com/angr/angr> | BSD-2-Clause | Notice required |
+| bitstring | 4.3.1 in the analysis venv | <https://github.com/scott-griffiths/bitstring> | MIT | Pinned because pyvex in angr 10 still imports `ConstBitStream` |
 | Volatility 3 | 2.28.0 | <https://github.com/volatilityfoundation/volatility3> | Volatility Software License 1.0 | Include full custom license |
 | Checkov | 3.3.20 | <https://github.com/bridgecrewio/checkov> | Apache-2.0 | Notice required |
-| kube-hunter | 0.6.8 | <https://github.com/aquasecurity/kube-hunter> | Apache-2.0 | Notice required |
-| Prowler | 5.45.0, isolated Python 3.13, PyMongo 4.18.2 | <https://github.com/prowler-cloud/prowler> | Apache-2.0 | Notice required; Python supplied by Kali; apply upstream's PyMongo security override explicitly because pip does not read its uv override section |
+| kube-hunter | 0.6.8, distro Python | <https://github.com/aquasecurity/kube-hunter> | Apache-2.0 | Notice required; the optional adapter uses the distro interpreter because its pinned `netifaces` has no 3.13 wheel |
+| Prowler | 5.45.0, isolated Python 3.13, PyMongo 4.18.3 | <https://github.com/prowler-cloud/prowler> | Apache-2.0 | Notice required; Python supplied by Kali; apply upstream's PyMongo security override explicitly because pip does not read its uv override section |
 | zsteg | 0.2.14 | <https://github.com/zed-0xff/zsteg> | MIT | Notice required |
 | one_gadget | 2.1.1 | <https://github.com/david942j/one_gadget> | MIT | Notice required |
 | anew | 0.1.1 | <https://github.com/tomnomnom/anew> | MIT | Pinned module; module licenses copied |

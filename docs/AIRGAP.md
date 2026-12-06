@@ -30,6 +30,10 @@ verify and import it:
 ./scripts/opencyber-airgap.sh import --input /media/usb/opencyber
 ```
 
+Keep the source checkout on both hosts. The export bundle carries the image,
+manifest, docs and notices, but not the scripts; run these commands from the
+repository checkout on the offline side as well.
+
 The import verifies the archive checksum and runs `opencyber-doctor --quiet`
 before declaring success. It performs no pulls. Start the imported image with
 the launcher, using unused container and volume names:
