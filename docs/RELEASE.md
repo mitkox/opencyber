@@ -39,6 +39,15 @@ HIGH findings, and matching image, SBOM, license and corresponding-source
 evidence. Do not rebuild in place, overwrite the beta.1 bytes or move the
 `v1.0.0-beta.1` tag.
 
+The beta.2 candidate records **100 HIGH and 0 CRITICAL** Trivy findings under
+the beta-only acceptance in `.trivyignore` and
+[BETA_SECURITY_REVIEW.md](BETA_SECURITY_REVIEW.md); the exceptions are owned by
+`@mitkox` and expire on 2027-01-31. The refreshed SBOM records **1,861
+unknown-license components** in `compliance/license-policy.json` and
+`compliance/unknown-license-components.txt`. That is a beta risk acceptance,
+not a finding that the advisories are unexploitable and not a waiver of
+third-party terms.
+
 ## 1.0.0-beta.1 public beta
 
 `v1.0.0-beta.1` is the first public beta, Linux amd64 only. The image

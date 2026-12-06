@@ -207,14 +207,14 @@
     }
   ],
   "recorded_unknown_licenses": {
-    "scope": "public beta",
+    "scope": "public beta 1.0.0-beta.2",
     "owner": "OpenCyber maintainer",
-    "reviewer": "mitkox-ai",
-    "recorded_at": "2026-11-09",
-    "basis": "Maintainer direction: unknown-license components are recorded as accepted residual risk for the public beta after removing Oracle Instant Client, Microsoft DIA, Metasploit and oscanner. This disposition is bound to the exact projected component set; any candidate scan whose unknown set differs must be reviewed and this record refreshed before publication.",
-    "count": 1852,
-    "sha256": "7cf3b1a3fd51ab6ea62517fce8d209d707baa41a54c75aadf33cc0df90bfccb7",
-    "source_scan": "1.0.0-beta.1 amd64 candidate SBOM rescanned 2026-11-09 with canonical syft arguments and enrich-sbom-licenses.py; list retained in compliance/unknown-license-components.txt",
+    "reviewer": "mitkox",
+    "recorded_at": "2026-12-06",
+    "basis": "Maintainer direction: the refreshed unknown-license component set is accepted as residual risk for the 1.0.0-beta.2 public beta only. The inventory changed because the Kali rolling package snapshot advanced. Any later candidate whose unknown set differs must be reviewed and this record refreshed before publication. This acceptance does not waive third-party terms.",
+    "count": 1861,
+    "sha256": "5990c190feba3b832de9d60a3bdd891ca67ff38a004901ee2fb05d88e1eea322",
+    "source_scan": "1.0.0-beta.2 amd64 candidate SBOM generated 2026-12-06 with syft and enrich-sbom-licenses.py using /usr/bin/python3; list retained in compliance/unknown-license-components.txt",
     "component_list": "compliance/unknown-license-components.txt"
   }
 }

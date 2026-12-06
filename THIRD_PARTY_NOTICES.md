@@ -35,6 +35,12 @@ does not publish a new image; the beta.1 image, tag and release assets remain
 unchanged. See [CHANGELOG.md](CHANGELOG.md), [docs/RELEASE.md](docs/RELEASE.md)
 and [SOURCE_OFFER.md](SOURCE_OFFER.md).
 
+The beta.2 candidate refreshes that inventory to **1,861 unknown-license
+components** because the Kali rolling package snapshot advanced; the exact list
+and digest are in `compliance/license-policy.json` and
+`compliance/unknown-license-components.txt`. Recording it is a beta acceptance,
+not a waiver of the original terms.
+
 The earlier [v0.5.0-private-beta.1 preview](https://github.com/mitkox/opencyber/releases/tag/v0.5.0-private-beta.1)
 remains a frozen private artifact: 256 tools, a 5,129-component inventory and
 2,086 unresolved license records. It does not describe the public beta image.

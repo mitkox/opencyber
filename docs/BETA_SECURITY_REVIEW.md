@@ -85,3 +85,27 @@ This review does not establish hostile-client isolation or production readiness.
 - **Review package:** pull request https://github.com/mitkox/opencyber/pull/4 (head `feat/public-beta-readiness`, vendor-removal commit `a9544e0`). The reviewer records the final reviewed commit here after the review.
 - **Required coverage:** cookie handling, response cap, refusal codes, redirect canonicalization, PoC truncation and TLS defaults, browser bounds, airgap identity, MCP contract/authority changes, installer and release tooling.
 - **Status:** approved by `mitkox-ai` on pull request #4 at 2026-11-09T10:55:15Z. Later commits on the branch are the vendor removal, critical/HIGH build remediation, amd64-only release-policy change and license rescan; the approval covers the reviewed delta and those follow-ups remain subject to the go/no-go record.
+
+## 1.0.0-beta.2 high-finding acceptance (2026-12-06)
+
+- **Image:** the local amd64 candidate built from the beta.2 source before the
+  release tag. The candidate workflow rebuilds and re-scans the tagged commit;
+  its records are the authoritative candidate evidence.
+- **Scan:** Trivy 0.76.2, comprehensive detection with unfixed findings
+  included, run on 2026-12-06. The scan found **100 HIGH, 0 CRITICAL and 58
+  distinct vulnerability IDs** in the local candidate. The main packages
+  represented include the Go toolchain dependencies, Guava, Playwright,
+  cryptography, dnspython, `jaraco.context` and the legacy system `mcp` copy.
+- **Maintainer decision:** on 2026-12-06 the maintainer explicitly instructed
+  the agent to accept the 100 HIGH findings for the **1.0.0-beta.2 public beta
+  only**. This is a beta risk acceptance, not a finding that the advisories are
+  unexploitable. It is not an extension of the 1.0.0-beta.1 decision to a later
+  stable release.
+- **Exceptions:** `.trivyignore` records every distinct ID with owner
+  `@mitkox`, expiry `2027-01-31` and a reason pointing here. The candidate
+  workflow re-scans the built image; the exceptions are what allow the HIGH
+  gate to pass for this beta.
+- **Remaining gates:** native amd64 software acceptance, the license and
+  corresponding-source gates, and the candidate/publish workflow are separate
+  outcomes. Hardware remains unqualified, and this acceptance does not claim
+  production qualification.
