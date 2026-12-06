@@ -6,3 +6,66 @@
 #
 # Example:
 #   CVE-2026-00000  # owner: @mitkox expires: 2026-12-31 reason: no vendor fix
+
+# 1.0.0-beta.2 public-beta acceptance (2026-12-06).
+# 100 HIGH / 0 CRITICAL findings in the comprehensive amd64 image scan, 58 distinct IDs.
+# Owner: @mitkox. Expiry: 2027-01-31. Re-review before expiry or before the next beta.
+# This is a beta-only risk acceptance; it does not apply to a later release.
+CVE-2022-21221  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2022-27664  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2022-32149  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2022-41723  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2023-39325  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2023-45288  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2024-23342  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2024-45338  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2025-47273  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2025-47913  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2025-59288  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2025-61594  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2025-65637  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2026-100349  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2026-100351  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2026-100352  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2026-100353  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2026-100354  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2026-102554  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2026-114605  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2026-115563  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2026-116587  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2026-126080  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2026-128089  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2026-140015  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2026-144293  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2026-144294  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2026-23949  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2026-25681  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2026-27136  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2026-32287  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2026-33814  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2026-39821  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2026-39828  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2026-39829  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2026-39830  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2026-39831  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2026-39832  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2026-39835  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2026-41316  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2026-42508  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2026-46597  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2026-46600  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2026-56851  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2026-56852  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2026-56854  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2026-63209  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2026-69247  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2026-71556  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2026-76098  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2026-78661  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2026-78669  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2026-80212  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2026-84304  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2026-84445  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2026-97698  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+CVE-2026-97699  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md
+GHSA-8474-xrp6-wh69  # owner: @mitkox expires: 2027-01-31 reason: accepted for the 1.0.0-beta.2 public beta; see docs/BETA_SECURITY_REVIEW.md

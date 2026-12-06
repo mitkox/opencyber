@@ -63,7 +63,7 @@ if [[ -n "$runtime_image_id" ]]; then
   docker run --rm --network none --cap-drop=ALL --read-only --tmpfs /tmp \
     --mount "type=bind,source=$script_directory/enrich-sbom-licenses.py,target=/enrich-sbom-licenses.py,readonly" \
     --mount "type=bind,source=$cyclonedx_absolute,target=/input.cdx.json,readonly" \
-    --entrypoint python3 "$runtime_image_id" /enrich-sbom-licenses.py \
+    --entrypoint /usr/bin/python3 "$runtime_image_id" /enrich-sbom-licenses.py \
     --root / --input /input.cdx.json --output - >"$enriched"
   mv -- "$enriched" "$cyclonedx"
   trap - EXIT
