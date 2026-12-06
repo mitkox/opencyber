@@ -65,7 +65,8 @@ jobs:
         # A newly created package inherits the public repository's visibility.
         # Force the staging package private before the anonymous probe.
         gh api --method PATCH "users/${STAGING_NAME%/*}/packages/container/${STAGING_NAME#*/}" \
-          -f visibility=private >/dev/null
+          -f visibility=private >/dev/null 2>&1 \
+          || echo "warning: staging package visibility could not be changed by the repository token"
         python3 scripts/release-gate.py staging "$STAGING_NAME" "${REGISTRY}/${STAGING_NAME}:bootstrap"
       env:
         GH_TOKEN: ${{ github.token }}
