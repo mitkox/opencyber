@@ -1,11 +1,11 @@
 # Installing OpenCyber Harness
 
-The invited-tester [v0.5.0-private-beta.1 release](https://github.com/mitkox/opencyber/releases/tag/v0.5.0-private-beta.1)
-is available for Linux amd64. Start with [Beta testing](BETA_TESTING.md) for a
-synthetic first result. The preview is unqualified: native amd64, hardware and
-production acceptance, vendor reviews and license metadata follow-ups remain
-open. Private access does not establish legal clearance or waive third-party
-terms. Public publication and broader distribution require separate approval.
+OpenCyber Harness 1.0.0-beta.2 is the current beta source for Linux amd64. The
+published image is still [v1.0.0-beta.1](https://github.com/mitkox/opencyber/releases/tag/v1.0.0-beta.1);
+a beta.2 image has not been published. Start with [Beta testing](BETA_TESTING.md)
+for a synthetic first result. The published beta is unqualified: native amd64,
+hardware and production acceptance, vendor reviews and license metadata
+follow-ups remain open. Repository access does not waive third-party terms.
 
 > Install and use OpenCyber Harness only on systems you own or are explicitly authorized to assess. The software provides capability, not permission.
 
@@ -15,17 +15,22 @@ OpenCyber Harness is Linux/POSIX only. There is no PyPI package and no Windows-n
 
 | Path | Best for | Requirements | What you get |
 | --- | --- | --- | --- |
-| Published private preview | Invited beta testing today | Native Linux amd64 Docker engine, Bash, Python 3 and the complete release download | Full toolkit, browser and offline assets; launcher-created offline container and persistent volume |
+| Published public beta (1.0.0-beta.1) | Beta testing today | Native Linux amd64 Docker engine, Bash, Python 3 and a source checkout for the launcher | Full toolkit, browser and offline assets; launcher-created offline container and persistent volume |
+| Beta.2 source build | Trying the next component refresh locally | Native Linux amd64 Docker engine and a source checkout | Unqualified local image; the release gates still apply |
 | `install.sh` for a future qualified candidate | A managed local container after the maintainer supplies a qualified digest | Docker Engine, Bash, matching source and platform digest, supported registry access or an assigned archive | Selected image, started hardened, with a managed workspace volume and a self-test |
 | Source install | Development and MCP-contract work | Python 3.11 through 3.13, a POSIX system | The Python package and entry points only; no Kali toolchain, browser binary, or offline asset store |
 
-The private preview retains the full toolkit, including Oracle tooling and
-PDB components. Terrascan and ScoutSuite remain optional and excluded because
-of their maintenance and vulnerability status. A source install is useful for
-unit tests and server development; executable-backed tools report
-`available: false` when their binaries are absent.
+The published beta removes Oracle Instant Client, Microsoft DIA, Metasploit and
+oscanner; no redistribution agreement is recorded for them. Terrascan and
+ScoutSuite remain optional and excluded because of their maintenance and
+vulnerability status. A source install is useful for unit tests and server
+development; executable-backed tools report `available: false` when their
+binaries are absent.
 
-## Private preview: download and import
+## Historical: 0.5.0 private archive preview
+
+The sections below describe the earlier 0.5.0 private archive preview and are
+kept as historical operations guidance. They are not the current beta path.
 
 After accepting the repository invitation, download while connected:
 
@@ -84,16 +89,15 @@ documentation does not change the frozen source snapshot or image parts.
 
 ## Path A: installer-managed candidate
 
-**For a future qualified candidate.** The published private-beta.1 bundle uses
-the helper and launcher above. `install.sh` expects a `X.Y.Z` version and does
-not select its suffixed local preview tag.
+**For a future qualified candidate.** The public 1.0.0-beta.1 image is run with
+the launcher above. `install.sh` accepts a release version with an optional
+prerelease suffix such as `1.0.0-beta.2`.
 
 After the maintainer supplies a qualified candidate, obtain its full
 `BETA_SOURCE_COMMIT` and complete `BETA_PLATFORM_DIGEST` for your architecture.
 Authenticate and select that source:
 
 ```sh
-gh auth login
 gh repo clone mitkox/opencyber
 cd opencyber
 BETA_SOURCE_COMMIT='REPLACE_WITH_FULL_QUALIFIED_COMMIT_FROM_MAINTAINER'
@@ -124,7 +128,7 @@ container it does not manage; uninstall also refuses to purge an unmanaged volum
 ```sh
 less install.sh
 OPENCYBER_IMAGE=ghcr.io/mitkox/opencyber-beta-candidates \
-  bash install.sh --version 0.5.0 --digest "$BETA_PLATFORM_DIGEST"
+  bash install.sh --version 1.0.0-beta.2 --digest "$BETA_PLATFORM_DIGEST"
 ```
 
 Keep this source checkout for uninstall. The installer defaults to container `opencyber` and volume
@@ -141,7 +145,7 @@ The default install is hardened:
 
 | Option | Effect |
 | --- | --- |
-| `--version VERSION` | Install a specific release. Default: `0.5.0`. Must look like `X.Y.Z`. |
+| `--version VERSION` | Install a specific release. Default: `1.0.0-beta.2`. Accepts `X.Y.Z` and `X.Y.Z-prerelease`. |
 | `--digest SHA256` | Pin the image by digest instead of tag. Format: `sha256:` followed by 64 lowercase hex characters. |
 | `--offline` | Do not pull. Use a locally imported image and set `OPENCYBER_OFFLINE=1` in the container. |
 | `--verify-attestation` | Run `gh attestation verify` before starting. Requires `gh` and network access. Cannot be combined with `--offline`. |
@@ -152,41 +156,34 @@ The default install is hardened:
 
 Environment overrides: `OPENCYBER_VERSION`, `OPENCYBER_DIGEST`, `OPENCYBER_IMAGE`, `OPENCYBER_CONTAINER_NAME`, `OPENCYBER_VOLUME_NAME`.
 
-The installer verifies that the image's `com.opencyber.harness.version` label equals the requested version before starting anything. When you pin a digest, pass the matching `--version` as well; the default is `0.5.0`.
+The installer verifies that the image's `com.opencyber.harness.version` label equals the requested version before starting anything. When you pin a digest, pass the matching `--version` as well; the default is `1.0.0-beta.2`.
 
 ### Install a digest
 
-Use the complete `sha256:` platform digest supplied by the maintainer and
-`--version 0.5.0`, with `OPENCYBER_IMAGE` set to the private candidate repository
-as shown above. Do not use an example, an abbreviated digest or the digest for
+Use the complete `sha256:` platform digest supplied by the maintainer and the
+matching `--version`, with `OPENCYBER_IMAGE` set to the candidate repository as
+shown above. Do not use an example, an abbreviated digest or the digest for
 another architecture.
 
 Digest pinning protects against a moving tag. `--verify-attestation` is for
-images with a recorded GitHub build attestation. The published archive preview
-is a separate, unqualified delivery and does not supply public promotion
+images with a recorded GitHub build attestation. The published beta image is
+separate from the candidate workflow and does not supply public promotion
 attestations. Public release gates remain in [Release](RELEASE.md).
 
 ## Path B: manual container
 
-For the published private preview, stay in the downloaded `opencyber-beta`
-folder after import. Extract the first-party snapshot into a **new** directory:
-
-```sh
-mkdir source-c120197
-tar -xzf opencyber-source-c120197.tar.gz -C source-c120197
-```
-
-Use unused container and volume names. If either exists, choose different names
-in both the check and launch command:
+From the source checkout, start the published beta.1 image. Use unused container
+and volume names. If either exists, choose different names in both the check and
+launch command:
 
 ```sh
 if docker container inspect opencyber-beta >/dev/null 2>&1 || \
    docker volume inspect opencyber-beta >/dev/null 2>&1; then
   echo "opencyber-beta already exists; choose unused container and volume names" >&2
 else
-  bash source-c120197/opencyber/scripts/opencyber-run.sh \
+  bash scripts/opencyber-run.sh \
     --profile blue-team --offline \
-    --image opencyber:0.5.0-private-beta.1-amd64 \
+    --image ghcr.io/mitkox/opencyber:1.0.0-beta.1 \
     --name opencyber-beta --volume opencyber-beta
 fi
 ```
@@ -207,12 +204,10 @@ commands in [Uninstall](#uninstall), which preserve the named volume.
 
 ## Path C: source install for development
 
-Use this separate path for Python development. After accepting the repository
-invitation, clone and record the commit you test. Use a source commit requested
-by the maintainer, or record the current `HEAD` for development:
+Use this separate path for Python development. Clone the public repository and
+record the commit you test:
 
 ```sh
-gh auth login
 gh repo clone mitkox/opencyber
 cd opencyber
 git rev-parse HEAD
@@ -245,8 +240,8 @@ A source install lacks the Kali toolchain, the Chromium browser binary installed
 To exercise the image build on your own host:
 
 ```sh
-docker build --provenance=false -t opencyber-beta:0.5.0 .
-OPENCYBER_IMAGE=opencyber-beta bash install.sh --offline --version 0.5.0
+docker build --platform linux/amd64 --provenance=false -t opencyber:1.0.0-beta.2 .
+OPENCYBER_IMAGE=opencyber bash install.sh --offline --version 1.0.0-beta.2
 ```
 
 This may download substantial build dependencies. It produces an unqualified
@@ -256,7 +251,7 @@ the runtime's offline feature flag; it does not disable the container network.
 
 ## Verify the install
 
-From the host, check the running preview container. For a future installer
+From the host, check the running beta container. For a future installer
 candidate, substitute its container name (default `opencyber`):
 
 ```sh
@@ -279,17 +274,17 @@ Record the image used by your running container:
 docker inspect --format '{{.Config.Image}} {{.Image}}' opencyber-beta
 ```
 
-The preview reference should be `opencyber:0.5.0-private-beta.1-amd64`; the
-helper checks its runtime identity against the release metadata. For a future
-qualified registry candidate, the configured reference should contain the
-platform digest supplied by the maintainer. A local image ID is a separate
-identity; do not substitute it for a registry digest in `install.sh --digest`.
+The published reference is `ghcr.io/mitkox/opencyber:1.0.0-beta.1`; compare its
+local identity with the release metadata. For a future qualified registry
+candidate, the configured reference should contain the platform digest supplied
+by the maintainer. A local image ID is a separate identity; do not substitute it
+for a registry digest in `install.sh --digest`.
 
-Passing these probes does not establish live Oracle/PDB, hardware or all-tool
+Passing these probes does not establish hardware or all-tool
 acceptance. Candidate qualification requires matching source and platform identities,
 vulnerability and license checks, native software acceptance, provenance and
-SBOMs. Eventual public publication also requires acceptance on both
-`linux/amd64` and public access checks. The installer self-test
+SBOMs. Eventual public publication also requires native `linux/amd64` acceptance
+and public access checks. The installer self-test
 does not replace those gates. See [Release](RELEASE.md) for the maintainer process.
 
 ## Upgrade
@@ -297,16 +292,17 @@ does not replace those gates. See [Release](RELEASE.md) for the maintainer proce
 Re-run the installer with the new version or digest. The managed container is replaced, but the `opencyber-workspace` volume is never recreated, so engagements and evidence survive the upgrade. To roll back, re-run the installer with the previous version or digest; the workspace is preserved the same way. `--uninstall` keeps the volume unless `--purge-workspace` is also supplied.
 
 
-The private-beta.1 assets remain frozen. Repository documentation updates do
-not update the installed image. For a later preview, use its release-specific
-download, import and upgrade instructions, and back up the workspace first.
+The published beta.1 image and release assets remain frozen. Repository
+documentation updates do not update the installed image. For a later beta, use
+its release-specific download, import and upgrade instructions, and back up the
+workspace first.
 
 For a future **installer-managed qualified candidate**, keep its matching
 source checkout and digest to reinstall it:
 
 ```sh
 OPENCYBER_IMAGE=ghcr.io/mitkox/opencyber-beta-candidates \
-  bash install.sh --version 0.5.0 --digest "$BETA_PLATFORM_DIGEST"
+  bash install.sh --version 1.0.0-beta.2 --digest "$BETA_PLATFORM_DIGEST"
 ```
 
 For an updated candidate, use the new source commit and matching platform
@@ -322,8 +318,8 @@ The installer refuses to replace a container that lacks its management label, an
 
 ## Roll back
 
-The private preview launcher has no upgrade or rollback operation. Retain the
-release parts and source snapshot, and back up evidence before changing images.
+The beta launcher has no upgrade or rollback operation. Retain the image digest
+and source checkout, and back up evidence before changing images.
 
 For an installer-managed candidate, there is no separate rollback flag. A failed replacement attempts to restore
 the previous managed container automatically. An operator can reinstall a
@@ -334,7 +330,7 @@ Engagement data lives in the workspace volume and is not migrated or deleted by 
 
 ## Uninstall
 
-For the published preview's launcher-created container:
+For the published beta's launcher-created container:
 
 ```sh
 docker stop opencyber-beta
@@ -372,25 +368,25 @@ This also removes the managed volume. **All engagements, evidence, findings, HTT
 
 ## Airgapped install
 
-For the published private preview, download the whole release folder while
-connected, transfer it intact, and run `beta-import.sh` as described
-[above](#private-preview-download-and-import). Neither import nor the
-blue-team launch requires network access. No registry login or pull is needed
-on the offline machine.
+For the historical 0.5.0 private archive preview, download the whole release
+folder while connected, transfer it intact, and run `beta-import.sh` as
+described [above](#historical-050-private-archive-preview). Neither import nor
+the blue-team launch requires network access.
 
 For a **local development build**, the separate airgap script moves your image:
 
 ```sh
-./scripts/opencyber-airgap.sh export --image opencyber-beta:0.5.0 --output /media/usb/opencyber
+./scripts/opencyber-airgap.sh export --image opencyber:1.0.0-beta.2 --output /media/usb/opencyber
 ./scripts/opencyber-airgap.sh verify --input /media/usb/opencyber
 ./scripts/opencyber-airgap.sh import --input /media/usb/opencyber
-OPENCYBER_IMAGE=opencyber-beta bash install.sh --offline --version 0.5.0
+OPENCYBER_IMAGE=opencyber bash install.sh --offline --version 1.0.0-beta.2
 ```
 
 `verify` checks the archive checksum and `import` runs `opencyber-doctor --quiet` before declaring success. `install.sh --offline` refuses to pull and requires the matching image to be present locally. Offline mode is not an egress firewall; see [AIRGAP.md](AIRGAP.md) and [SECURITY_MODEL.md](SECURITY_MODEL.md).
 
-The example exports `opencyber-beta:0.5.0`, so it also overrides the installer's
-repository to `opencyber-beta`. Keep export and install references consistent.
+The example exports `opencyber:1.0.0-beta.2`, so it also overrides the
+installer's repository to `opencyber`. Keep export and install references
+consistent.
 Transfer to another user remains subject to the image redistribution gates;
 airgap export does not establish qualification or license clearance.
 
@@ -398,7 +394,7 @@ airgap export does not establish qualification or license clearance.
 
 | Command | Main options | Notes |
 | --- | --- | --- |
-| `opencyber-mcp` | `--self-test`, `--catalog-json` | Default action runs the stdio MCP server. `--catalog-json` prints the 174 executable-backed catalog entries. |
+| `opencyber-mcp` | `--self-test`, `--catalog-json` | Default action runs the stdio MCP server. `--catalog-json` prints the 171 executable-backed catalog entries. |
 | `opencyber-doctor` | `--quiet`, `--json` | Exit 1 when degraded. Used as the container healthcheck. |
 | `opencyber-assets` | `--json`, `--deep`, `--verify`, `--offline`, `--write PATH` | Human-readable text by default. Status, verify, and offline modes exit non-zero when required assets are missing or mismatched. |
 | `opencyber-hardware` | `--inventory`, `--readiness` (default), `--plan DOMAIN`, `--json` | Works without an MCP client. |

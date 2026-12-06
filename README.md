@@ -1,9 +1,10 @@
 <p align="center"><strong>OpenCyber Harness</strong><br>
 A container-native red and blue team security MCP toolkit for agent runtimes.</p>
 
-> **1.0.0-beta.1 is the first public beta and supports Linux amd64 only.**
-> Pull `ghcr.io/mitkox/opencyber:1.0.0-beta.1` and see the
-> [release](https://github.com/mitkox/opencyber/releases/tag/v1.0.0-beta.1)
+> **1.0.0-beta.2 is the current beta source and supports Linux amd64 only.**
+> The published image remains `ghcr.io/mitkox/opencyber:1.0.0-beta.1`; a
+> beta.2 image has not been published. Pull the beta.1 image and see the
+> [beta.1 release](https://github.com/mitkox/opencyber/releases/tag/v1.0.0-beta.1)
 > for its image digest, scan evidence, SBOM and checksums. arm64 is not
 > supported. Hardware and production acceptance remain open.
 
@@ -16,6 +17,12 @@ third-party terms.
 
 **Beta testers: start with the [beta guide](docs/BETA_TESTING.md).** It covers
 the published image, MCP client setup and a synthetic first exercise.
+
+The 1.0.0-beta.2 source refreshes Playwright to 1.65.1, Go to 1.27.4, the Rust
+and Debian build bases, the pinned GitHub Actions and ruff-pre-commit, and
+tracks Kali's Ghidra 12.2 Bouncy Castle release. It adds no MCP tools; the
+catalog remains 253 tools. See [CHANGELOG.md](CHANGELOG.md) for the full
+component list and publication status.
 
 OpenCyber Harness is the execution substrate for authorized security work: one
 container that exposes **253 security MCP tools** over stdio — 171
@@ -65,6 +72,10 @@ Use a Linux amd64 Docker engine, Bash and Python 3. The image is public:
 ```sh
 docker pull ghcr.io/mitkox/opencyber:1.0.0-beta.1
 ```
+
+The commands in this quick start use the published beta.1 image. The beta.2
+source is the next candidate; replace the tag only after a beta.2 image is
+published with matching release evidence.
 
 The release page carries the exact digest, SBOM, Trivy and Grype results and a
 `SHA256SUMS` file. Pin the digest when you need byte-exact reproducibility.

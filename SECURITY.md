@@ -8,14 +8,17 @@ container and the host around it need to be treated as a security boundary.
 
 | Version | Supported |
 | --- | --- |
-| `0.5.x` prereleases | Yes, best effort |
+| `1.0.0-beta.x` | Yes, best effort |
+| `0.5.x` private previews | No; frozen historical previews |
 | Other versions | No |
 
-0.5.0 has a published Linux amd64 private preview, `v0.5.0-private-beta.1`.
-Follow [the beta guide](docs/BETA_TESTING.md) for verified archive import.
-Security fixes land on the supported `0.5.x` line; use a new maintainer-provided
-release when a fix is available. Published preview bytes are never replaced.
-Public release and full qualification remain pending.
+The published image is `ghcr.io/mitkox/opencyber:1.0.0-beta.1`, Linux amd64.
+`1.0.0-beta.2` is the current source and the next candidate; a beta.2 image is
+not published yet. Follow [the beta guide](docs/BETA_TESTING.md) for verified
+image use. Security fixes land on the supported beta line; use a new
+maintainer-provided release when a fix is available. Published image bytes and
+release assets are never replaced. Full production qualification remains
+pending.
 Hardware integrations are supported for beta use. Support does not establish
 real-device or production qualification; device claims require recorded evidence.
 
@@ -24,13 +27,10 @@ a digest identifies the build you tested.
 
 ## Reporting a vulnerability
 
-During the private beta, email suspected vulnerabilities to
-[tech@mitkox.com](mailto:tech@mitkox.com). Start with a redacted summary and ask
-for a secure transfer method before sending sensitive evidence.
-
-GitHub's private vulnerability reporting is available for public repositories,
-so the advisory form is not the beta reporting route. Once public reporting is
-enabled, this policy will link the active advisory form. See
+During the beta, use [GitHub private vulnerability reporting](https://github.com/mitkox/opencyber/security/advisories/new)
+or email [tech@mitkox.com](mailto:tech@mitkox.com). Start with a redacted
+summary and ask for a secure transfer method before sending sensitive
+evidence. See
 [GitHub's reporting documentation](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately).
 
 Do not open a public issue, discussion, or pull request for a suspected
@@ -156,7 +156,7 @@ data, ask the maintainer before proceeding.
 
 During beta, fixes are supplied as a new frozen source commit and, after all
 candidate gates pass, a new immutable image digest with a `CHANGELOG.md` entry.
-Watch the private repository and maintainer's beta instructions for updates.
-Future public releases and security advisories will describe the
+Watch the public repository and the beta instructions for updates.
+Future stable releases and security advisories will describe the
 affected versions, the impact, the fixed version, and any required operator
 action.

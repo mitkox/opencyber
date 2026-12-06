@@ -122,7 +122,7 @@ class DriverContractTests(unittest.TestCase):
         saved = dict(driver.SETTINGS)
         try:
             driver.SETTINGS["mode"] = "source"
-            self.assertIn("PYTHONPATH=/opt/opencyber-050", driver._container_env())
+            self.assertIn("PYTHONPATH=/opt/opencyber-src", driver._container_env())
             self.assertEqual(driver._server_command(), ["python3", "-m", "opencyber.server"])
         finally:
             driver.SETTINGS.clear()

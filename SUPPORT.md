@@ -5,10 +5,10 @@ level agreement, no guaranteed response time, and no promise that every report
 will be fixed. Clear, reproducible reports with the details below are the
 fastest way to get help.
 
-The repository is currently private, with access granted by the maintainer.
-Report ordinary defects in its issue forms. For a suspected vulnerability or
-conduct concern, email [tech@mitkox.com](mailto:tech@mitkox.com) privately;
-follow [SECURITY.md](SECURITY.md) for security report details.
+The repository and the published beta image are public. Report ordinary defects
+in the repository issue forms. For a suspected vulnerability or conduct
+concern, email [tech@mitkox.com](mailto:tech@mitkox.com) privately; follow
+[SECURITY.md](SECURITY.md) for security report details.
 
 ## Documentation index
 
@@ -17,8 +17,8 @@ useful pages by task:
 
 | If you want to... | Read |
 | --- | --- |
-| Join the invited beta and try a first exercise | [docs/BETA_TESTING.md](docs/BETA_TESTING.md) |
-| Import the published preview or develop from source | [docs/INSTALL.md](docs/INSTALL.md) |
+| Try the public beta and a first exercise | [docs/BETA_TESTING.md](docs/BETA_TESTING.md) |
+| Run the published beta image or develop from source | [docs/INSTALL.md](docs/INSTALL.md) |
 | Learn the engagement and tool workflow | [docs/USER_GUIDE.md](docs/USER_GUIDE.md) |
 | Connect an MCP client | [docs/MCP_INTEGRATION.md](docs/MCP_INTEGRATION.md) |
 | Set environment variables and modes | [docs/CONFIGURATION.md](docs/CONFIGURATION.md) |
@@ -49,13 +49,11 @@ container configuration:
 docker inspect --format '{{.Config.Image}} {{.Image}}' opencyber-beta
 ```
 
-For the published preview, compare the reference and revision with
-`release-manifest.json` from `v0.5.0-private-beta.1`. Accept repository Read
-access with the account used by `gh auth login`; the complete release assets
-are then available through that repository. Use `beta-import.sh` for the split
-archive. This preview does not use GHCR pulls or public promotion attestations.
-For a future registry candidate, package permission and Docker authentication
-remain separate from source access.
+For the published beta, compare the reference and revision with `release.json`
+from `v1.0.0-beta.1`. The image is public at
+`ghcr.io/mitkox/opencyber:1.0.0-beta.1`; pull it directly. The beta.2 source is
+not a published image. For a future registry candidate, package permission and
+Docker authentication remain separate from source access.
 
 `opencyber-doctor` exits non-zero when the harness is degraded. On a host
 without Kali tooling or with no devices passed through, a degraded or

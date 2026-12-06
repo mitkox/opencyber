@@ -1,8 +1,8 @@
 # Beta access
 
-The 1.0.0-beta.1 public beta does not require an invitation: the source
-repository is public and the image is public at
-`ghcr.io/mitkox/opencyber:1.0.0-beta.1` (Linux amd64). Start with
+The 1.0.0-beta.2 source does not require an invitation: the repository is
+public. The published image is still `ghcr.io/mitkox/opencyber:1.0.0-beta.1`
+(Linux amd64); a beta.2 image has not been published. Start with
 [BETA_TESTING.md](BETA_TESTING.md) and the
 [v1.0.0-beta.1 release](https://github.com/mitkox/opencyber/releases/tag/v1.0.0-beta.1).
 

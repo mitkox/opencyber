@@ -1,16 +1,18 @@
 # Working on OpenCyber
 
-OpenCyber 1.0.0-beta.1 is the public amd64 beta. The repository and its GHCR
-package are public. Read [README.md](README.md), [CONTRIBUTING.md](CONTRIBUTING.md)
-and the [security model](docs/SECURITY_MODEL.md) before changing runtime
-behavior. Beta testers should start with [docs/BETA_TESTING.md](docs/BETA_TESTING.md).
+OpenCyber 1.0.0-beta.2 is the current beta source for the public amd64 beta.
+The repository is public; the published image is still 1.0.0-beta.1. Read
+[README.md](README.md), [CONTRIBUTING.md](CONTRIBUTING.md) and the
+[security model](docs/SECURITY_MODEL.md) before changing runtime behavior.
+Beta testers should start with [docs/BETA_TESTING.md](docs/BETA_TESTING.md).
 
 The `v0.5.0-private-beta.1` tag is a frozen earlier private preview; keep its
-bytes unchanged. The current `v1.0.0-beta.1` image removes Oracle Instant
-Client, Microsoft DIA, Metasploit and oscanner. arm64 is not supported. The beta
-is unqualified for production; hardware acceptance, anonymous-install
-acceptance and the remaining HIGH findings are recorded release limitations,
-not cleared vendor or legal terms.
+bytes unchanged. The published `v1.0.0-beta.1` image removes Oracle Instant
+Client, Microsoft DIA, Metasploit and oscanner. The beta.2 source is not a
+published image. arm64 is not supported. The beta is unqualified for
+production; hardware acceptance, anonymous-install acceptance and the remaining
+HIGH findings are recorded release limitations, not cleared vendor or legal
+terms.
 
 ## Set up and verify
 
@@ -92,7 +94,7 @@ Choose maintained tools by their security condition and verified distribution
 terms; do not exclude a license family as a shortcut. The configured image
 includes Nmap, Ncat, Ndiff, Nping, RustScan, AutoRecon, NetExec and WPScan.
 Nmap scripts are required offline assets. Metasploit, Oracle Instant Client and
-Microsoft DIA are not included in 1.0.0-beta.1.
+Microsoft DIA are not included in the 1.0.0 beta line.
 ScoutSuite remains optional because of its unresolved sqlitedict vulnerability;
 Terrascan remains optional because upstream is archived and no longer maintained.
 
@@ -108,10 +110,11 @@ do not waive unknown metadata or missing source globally.
 ## Keep release evidence honest
 
 Follow [docs/RELEASE.md](docs/RELEASE.md). Qualified candidate builds and public
-publication are separate from the published private preview. Promotion uses
+publication are separate from the published beta. Promotion uses
 the exact qualified digests and requires matching
 repository, commit, workflow, run, attempt and artifact identities. Do not rebuild
-during promotion, overwrite release bytes, advance moving aliases for 0.5.0 or 1.0.0-beta.1,
+during promotion, overwrite release bytes, advance moving aliases for 0.5.0,
+1.0.0-beta.1 or 1.0.0-beta.2,
 weaken vulnerability/license gates or fabricate evidence.
 
 Hardware integrations are supported for beta use. Hardware qualification is
@@ -125,9 +128,9 @@ Distinguish the configured source image from an actual built and qualified
 candidate. Airgap qualification requires image and asset checks with networking
 disabled; setting offline mode alone does not remove network access. Keep the
 CRITICAL vulnerability gate, including unfixed findings, unchanged. The
-1.0.0-beta.1 maintainer decision accepts the recorded HIGH findings for this
+1.0.0-beta.1 maintainer decision accepts the recorded HIGH findings for that
 public beta only; that exception must not be silently extended to a later
-release.
+release. A beta.2 candidate needs its own recorded decision.
 
 Preserve unrelated working-tree changes and private development history. The
 public repository starts with one reviewed root snapshot; do not import private

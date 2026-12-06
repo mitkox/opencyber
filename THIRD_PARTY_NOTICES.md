@@ -13,41 +13,41 @@ effect, including custom and commercial terms.
 
 ## Release evidence
 
-The full-toolkit [v0.5.0-private-beta.1 private preview](https://github.com/mitkox/opencyber/releases/tag/v0.5.0-private-beta.1)
-is published for native `linux/amd64`, from source commit
-`c1201976caf49c45068bb507032aee75e4509e20`, with local tag
-`opencyber:0.5.0-private-beta.1-amd64`. Its catalog has 256 MCP tools: 174
-executable integrations and 82 native tools. The maintainer chose to retain
-the toolkit for a small invited group. The public beta removes Oracle connectivity, optional
-Microsoft PDB components remain included with vendor review unresolved; no
-accepted agreement or redistribution entitlement is asserted.
+The public [v1.0.0-beta.1 release](https://github.com/mitkox/opencyber/releases/tag/v1.0.0-beta.1)
+publishes the Linux amd64 image `ghcr.io/mitkox/opencyber:1.0.0-beta.1` together
+with `release.json`, `SHA256SUMS`, a CycloneDX SBOM, Trivy and Grype reports,
+license-policy output and the recorded unknown-license list. Its catalog has
+253 MCP tools: 171 executable integrations and 82 native tools. No
+redistribution agreement is recorded for Oracle Instant Client, Microsoft DIA,
+Metasploit or oscanner, so those components are not in the beta image.
+Recording an unknown-license component does not waive its original terms.
 
-The preview is **unqualified**. The recorded amd64 offline runtime, MCP,
-export/import and source checks passed, and the recorded Trivy scan found zero
-HIGH/CRITICAL vulnerabilities, including unfixed findings. However, the strict
-license gate is not green: the 5,129-component inventory contains 2,086
-unresolved license records and two vendor reviews. Unknown scanner metadata
-does not by itself establish that a component is unlicensed. Native arm64,
-physical hardware, live Oracle/PDB workflows and production remain unqualified.
-Private access does not waive original terms or resolve those obligations.
+The beta image is **unqualified**. Its published scan has zero CRITICAL
+findings; 107 Trivy and 58 Grype HIGH findings remain and are accepted by the
+maintainer for this beta. The recorded license inventory contains 1,852
+unknown-license components; unknown scanner metadata does not by itself
+establish that a component is unlicensed. Native arm64, physical hardware and
+production remain unqualified. Repository access does not waive original terms
+or resolve those obligations.
 
-All 38 release assets (about 13.3 GB) include the numbered image and captured
-source parts, first-party snapshot, notices, SBOMs, checksums, actual license-gate
-report and offline import helper. Every reader of the private source repository
-can retrieve these release assets; no separate GHCR grant or recipient-specific
-release permission applies. See [docs/BETA_ACCESS.md](docs/BETA_ACCESS.md),
-[docs/BETA_VENDOR_TERMS.md](docs/BETA_VENDOR_TERMS.md),
-[docs/AIRGAP.md](docs/AIRGAP.md) and [SOURCE_OFFER.md](SOURCE_OFFER.md).
+The `1.0.0-beta.2` source refreshes build components and adds no MCP tools. It
+does not publish a new image; the beta.1 image, tag and release assets remain
+unchanged. See [CHANGELOG.md](CHANGELOG.md), [docs/RELEASE.md](docs/RELEASE.md)
+and [SOURCE_OFFER.md](SOURCE_OFFER.md).
+
+The earlier [v0.5.0-private-beta.1 preview](https://github.com/mitkox/opencyber/releases/tag/v0.5.0-private-beta.1)
+remains a frozen private artifact: 256 tools, a 5,129-component inventory and
+2,086 unresolved license records. It does not describe the public beta image.
 
 Qualified candidates still require all source, license, vulnerability and
-native amd64/arm64 runtime gates under [docs/RELEASE.md](docs/RELEASE.md). The
-private `ghcr.io/mitkox/opencyber-beta-candidates` package is a separate
-candidate workflow channel, not required for this preview. A configured
+native amd64 runtime gates under [docs/RELEASE.md](docs/RELEASE.md). The
+`ghcr.io/mitkox/opencyber-beta-candidates` package is a separate candidate
+workflow channel, not required for the published beta. A configured
 Dockerfile, catalog entry or private download does not prove qualification.
 
-A future public release will publish versioned multi-platform images at
-`ghcr.io/mitkox/opencyber` after additional public acceptance. No such
-publication is claimed here.
+A future stable release will publish versioned images at
+`ghcr.io/mitkox/opencyber` after additional public acceptance. The beta.2
+source makes no such publication claim.
 
 For a qualified registry candidate or future public image, resolve immutable
 index and platform digests with `docker buildx imagetools inspect`. The candidate
@@ -93,15 +93,16 @@ states what is actually enforced:
 
 | Component | Audited version | Upstream | Declared license | Current status |
 | --- | --- | --- | --- | --- |
-| OpenCyber Harness | 0.5.0 | <https://github.com/mitkox/opencyber> | Apache-2.0 | Independently written project source |
-| MCP Python SDK | Python SDK (`mcp>=2.3,<3` declared; exact version in SBOM) | <https://github.com/modelcontextprotocol/python-sdk> | MIT | Notice required |
-| Playwright for Python | 1.64.1 | <https://github.com/microsoft/playwright-python> | Apache-2.0 | Notice required |
-| Requests | Kali package (`requests>=2.31` declared; exact version in SBOM) | <https://github.com/psf/requests> | Apache-2.0 | Notice required |
+| OpenCyber Harness | 1.0.0-beta.2 | <https://github.com/mitkox/opencyber> | Apache-2.0 | Independently written project source |
+| MCP Python SDK | `mcp==2.3.0` in the image (`mcp>=2.3,<3` declared) | <https://github.com/modelcontextprotocol/python-sdk> | MIT | Notice required |
+| Playwright for Python | 1.65.1 | <https://github.com/microsoft/playwright-python> | Apache-2.0 | Notice required |
+| Requests | `requests==2.34.2` in the image (`requests>=2.31` declared) | <https://github.com/psf/requests> | Apache-2.0 | Notice required |
 | angr | 10.0.0 | <https://github.com/angr/angr> | BSD-2-Clause | Notice required |
+| bitstring | 4.3.1 in the analysis venv | <https://github.com/scott-griffiths/bitstring> | MIT | Pinned because pyvex in angr 10 still imports `ConstBitStream` |
 | Volatility 3 | 2.28.0 | <https://github.com/volatilityfoundation/volatility3> | Volatility Software License 1.0 | Include full custom license |
 | Checkov | 3.3.20 | <https://github.com/bridgecrewio/checkov> | Apache-2.0 | Notice required |
-| kube-hunter | 0.6.8 | <https://github.com/aquasecurity/kube-hunter> | Apache-2.0 | Notice required |
-| Prowler | 5.45.0, isolated Python 3.13, PyMongo 4.18.2 | <https://github.com/prowler-cloud/prowler> | Apache-2.0 | Notice required; Python supplied by Kali; apply upstream's PyMongo security override explicitly because pip does not read its uv override section |
+| kube-hunter | 0.6.8, distro Python | <https://github.com/aquasecurity/kube-hunter> | Apache-2.0 | Notice required; the optional adapter uses the distro interpreter because its pinned `netifaces` has no 3.13 wheel |
+| Prowler | 5.45.0, isolated Python 3.13, PyMongo 4.18.3 | <https://github.com/prowler-cloud/prowler> | Apache-2.0 | Notice required; Python supplied by Kali; apply upstream's PyMongo security override explicitly because pip does not read its uv override section |
 | zsteg | 0.2.14 | <https://github.com/zed-0xff/zsteg> | MIT | Notice required |
 | one_gadget | 2.1.1 | <https://github.com/david942j/one_gadget> | MIT | Notice required |
 | anew | 0.1.1 | <https://github.com/tomnomnom/anew> | MIT | Pinned module; module licenses copied |
@@ -160,7 +161,7 @@ under the applicable component license.
 permits redistribution with unchanged license and copyright notices when its
 commercialization clause is satisfied, and explicitly includes penetration
 testing distributions and assessment toolkits among its permitted examples.
-This free private beta must retain those terms. Commercial product,
+This free beta must retain those terms. Commercial product,
 managed-service, SaaS or value-added distribution needs the appropriate grant;
 calling a distribution research does not settle that question. WPScan API and
 database access or redistribution rights are separate from the software license.

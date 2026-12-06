@@ -1,7 +1,7 @@
 # Hardware and physical-layer testing
 
-OpenCyber 0.5.0 supports hardware and physical-layer integrations in the private
-pre-production beta: USB, SDR, Wi-Fi, Bluetooth/BLE, NFC/RFID, JTAG/SWD/SPI, UART,
+OpenCyber 1.0.0 beta supports hardware and physical-layer integrations: USB,
+SDR, Wi-Fi, Bluetooth/BLE, NFC/RFID, JTAG/SWD/SPI, UART,
 CAN, logic analyzers, GNSS and IR. This guide covers host setup and device access.
 Begin with [beta testing](BETA_TESTING.md) for software-only checks. OpenCyber
 runs in a container. A tool being installed says nothing about
@@ -52,7 +52,7 @@ hardware integrations are available for beta use; device qualification remains
 separate. These examples require the operator's authorization for the devices:
 
 ```sh
-BETA_IMAGE=opencyber:0.5.0-private-beta.1-amd64
+BETA_IMAGE=ghcr.io/mitkox/opencyber:1.0.0-beta.1
 ./scripts/opencyber-run.sh --profile sdr --image "$BETA_IMAGE"
 ./scripts/opencyber-run.sh --profile wifi --image "$BETA_IMAGE"
 ./scripts/opencyber-run.sh --profile serial --device /dev/ttyUSB0 --image "$BETA_IMAGE"

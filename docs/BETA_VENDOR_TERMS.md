@@ -24,18 +24,18 @@ acquisition entitlement or completed redistribution review is asserted.
 Private access does not waive original terms, and choosing to retain a feature
 does not accept an agreement or clear distribution.
 
-The source and binary assets currently share one private repository. Every
-repository reader can download the release image and source/compliance assets;
-GitHub Releases offers no separate recipient-specific asset permission. The
-approval process below remains unresolved, rather than being an access control
-already implemented by this preview. The normal qualified-candidate and public
-gates in [RELEASE.md](RELEASE.md) remain unchanged.
+The source and binary assets shared one private repository during that preview.
+Every repository reader could download the release image and source/compliance
+assets; GitHub Releases offers no separate recipient-specific asset permission.
+The approval process below remained unresolved, rather than being an access
+control already implemented by that preview. The normal qualified-candidate and
+public gates in [RELEASE.md](RELEASE.md) remained unchanged.
 
 ## Future separation of source access and binary delivery
 
 The tracked first-party source contains no Oracle Instant Client or Microsoft
-DIA binaries, but the repository's published image does. A current invitation
-therefore supplies both source and binary access, as described in
+DIA binaries, but that preview's published image did. An invitation at the time
+therefore supplied both source and binary access, as described in
 [BETA_ACCESS.md](BETA_ACCESS.md). Disabling package inheritance cannot restrict
 GitHub release assets in that same repository.
 

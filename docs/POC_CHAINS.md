@@ -2,7 +2,7 @@
 
 How to plan a CVE exploit chain from OpenCyber findings, produce a bounded
 proof-of-concept, and run it with signed operator approval and reproducible
-evidence in the 0.5.0 private pre-production beta. For a first exercise use the
+evidence in the 1.0.0 beta. For a first exercise use the
 [disposable lab](POC_LAB.md); it needs no real target or hardware.
 
 > Authorized testing only. The tooling provides capability, not permission.

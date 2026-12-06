@@ -1,5 +1,36 @@
 # Changelog
 
+## 1.0.0-beta.2 — component refresh
+
+- Prepare the next public amd64 beta source. This entry records a source
+  change, not a published image: `ghcr.io/mitkox/opencyber:1.0.0-beta.1` remains
+  the published beta until a beta.2 candidate passes the release gates and is
+  promoted with matching evidence.
+- Upgrade Playwright from 1.64.1 to 1.65.1 in the Python dependency and the
+  container virtualenv; the image still launches the distro Chromium binary.
+- Refresh build components: Go 1.27.4, Rust 1.99 (digest refresh), the Debian
+  bookworm base digest for the HashPump and offline-wordlist stages,
+  `anchore/sbom-action` and `sigstore/cosign-installer` action pins, and
+  `ruff-pre-commit` 0.17.4.
+- Track the Kali rolling package snapshot used by the image: Ghidra 12.2
+  bundles Bouncy Castle 1.86, so the build keeps the newer library and only
+  replaces the vulnerable 1.84 jar when a package still ships it. The unused
+  GhidraServer netty bundle removal now matches any yajsw directory instead of
+  one hard-coded path.
+- Pin the server, analysis and checkov virtualenvs to the supported 3.13
+  interpreter and make them self-contained. Current Kali rolling defaults
+  `python3` to 3.14, and sharing that interpreter's compiled site packages with
+  a 3.13 venv risks ABI mismatches. Install `requests` into the server venv
+  explicitly because the local package is installed with `--no-deps`. The
+  optional kube-hunter adapter stays on the distro interpreter because its
+  pinned `netifaces` dependency has no 3.13 wheel and would need a compiler.
+- Pin the analysis virtualenv's `bitstring` dependency to 4.3.1. bitstring 5
+  removes `ConstBitStream`, which the pyvex version in angr 10.0.0 still
+  imports.
+- No MCP tools were added or removed; the catalog remains 253 tools (171
+  executable-backed, 82 native). Regenerated catalog and tool references follow
+  the beta.2 server version.
+
 ## 1.0.0-beta.1 — first public beta
 
 - First public beta image, `ghcr.io/mitkox/opencyber:1.0.0-beta.1`, amd64 only.
@@ -18,6 +49,10 @@
 - The earlier `v0.5.0-private-beta.1` tag and bytes remain unchanged.
 
 ## 0.5.1 - next beta source, unreleased
+
+This unreleased source line was superseded by 1.0.0-beta.1; the entry is kept
+for development history. The published image is 1.0.0-beta.1 from the 1.0.0
+line, not a 0.5.1 build.
 
 - Preserve cookie domain, host-only, path, Secure, expiry and other attributes
   across HTTP workbench calls. Existing sessions with old flat cookie records

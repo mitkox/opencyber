@@ -1,10 +1,10 @@
 # Offline blue-team investigations
 
-Use this workflow with the published Linux amd64 `v0.5.0-private-beta.1`
-preview. Complete [beta setup](BETA_TESTING.md) to download the private release,
-verify/import its split image and extract the frozen `c120197` source snapshot.
-The preview remains unqualified and retains the vendor/license follow-ups in
-its `KNOWN_ISSUES.md`. Hardware is unnecessary for these supplied-artifact cases.
+Use this workflow with the published Linux amd64 `v1.0.0-beta.1` image. Complete
+[beta setup](BETA_TESTING.md) to pull the public image, clone the source and
+start the blue-team container. The beta remains unqualified and retains the
+vendor/license follow-ups recorded in the release evidence. Hardware is
+unnecessary for these supplied-artifact cases.
 
 OpenCyber analyzes supplied artifacts inside an engagement. It does not acquire
 host memory, monitor a host, or act as an EDR or SIEM. `oc_process_snapshot`
@@ -13,8 +13,8 @@ reports the running container's own processes and connections.
 ## Start an isolated case
 
 ```sh
-# From the extracted source-c120197/opencyber directory, after archive import.
-BETA_IMAGE=opencyber:0.5.0-private-beta.1-amd64
+# From the cloned repository root.
+BETA_IMAGE=ghcr.io/mitkox/opencyber:1.0.0-beta.1
 scripts/opencyber-run.sh --profile blue-team --offline \
   --name opencyber-blue-team --volume opencyber-blue-team-workspace \
   --image "$BETA_IMAGE"

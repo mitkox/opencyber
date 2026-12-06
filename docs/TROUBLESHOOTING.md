@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Diagnosis for the 0.5.0 private pre-production beta: startup, doctor, assets,
+Diagnosis for the 1.0.0 beta: startup, doctor, assets,
 browser, hardware, audit, scope, stdio, timeout and installer failures. Start with
 [Beta testing](BETA_TESTING.md) for the minimal workflow and report format.
 
@@ -24,28 +24,24 @@ Hardware inventory is useful only for a device-related report. MCP server
 stderr belongs to the client's server log; `docker logs` does not capture a
 separate `docker exec` session's stderr.
 
-The current delivery is the private [v0.5.0-private-beta.1 release](https://github.com/mitkox/opencyber/releases/tag/v0.5.0-private-beta.1).
-Repository **Read** access includes its assets; this delivery needs no GHCR
-permission. Follow [Beta testing](BETA_TESTING.md) to download all 38 assets,
-transfer the complete directory and run `bash beta-import.sh`. The helper
-verifies the checksums and image identity before loading
-`opencyber:0.5.0-private-beta.1-amd64`. The examples here use the beta guide's
-container name, `opencyber-beta`; substitute your own name if different.
+The current published delivery is the [v1.0.0-beta.1 release](https://github.com/mitkox/opencyber/releases/tag/v1.0.0-beta.1).
+The image is public at `ghcr.io/mitkox/opencyber:1.0.0-beta.1`; pull it directly
+and start it with the launcher in [Beta testing](BETA_TESTING.md). The examples
+here use the beta guide's container name, `opencyber-beta`; substitute your own
+name if different.
 
-The preview is unqualified. Vendor and license reviews remain open; private
-access does not resolve those obligations. Keep the supplied `KNOWN_ISSUES.md`
-with the bundle.
+The beta is unqualified. Vendor and license reviews remain open; repository
+access does not resolve those obligations.
 
-## Download and import failures
+## Image pull and startup failures
 
 | Symptom | Action |
 | --- | --- |
-| Release returns 404 | Accept the private repository invitation and authenticate `gh` with the invited GitHub account. Ask the maintainer to check repository Read access. Never send your token. |
-| Missing asset or checksum mismatch | Download the complete release into a fresh directory and transfer every file. Run `bash beta-import.sh --verify-only` before retrying the import. Do not edit checksums or combine files from different releases. |
-| Insufficient disk space | Check free space on both the transfer filesystem and Docker's storage filesystem; the bundle, assembled archives and loaded layers coexist during import. |
-| Existing assembled archive or image tag | Follow the helper's refusal. Use a fresh bundle directory and inspect the existing image before removing anything. Do not overwrite an image used by another engagement. |
-| Existing container or workspace name | Choose fresh container and volume names in the beta launch command. Preserve existing workspace volumes and evidence. |
-| Helper passes but no container appears | The helper imports and tests the image; it does not create the persistent beta container. Continue with the launch step in the beta guide. |
+| Pull denied or not found | Confirm the exact amd64 tag and that the registry is reachable. The public beta image needs no repository invitation or GHCR token. Never send a token in a report. |
+| Platform mismatch | Use a native Linux amd64 Docker engine; arm64 is not supported. |
+| Existing container or workspace name | Choose fresh names in the launcher command. Preserve existing volumes and evidence. |
+| Launcher succeeds but no container appears | Check `docker ps -a` and the launcher's stderr; the launcher starts a detached container. |
+| Import errors for the historical 0.5.0 archive | Use the 0.5.0 beta instructions and `beta-import.sh`; that archive is not the current path. |
 
 ## Doctor reports degraded
 
@@ -91,14 +87,14 @@ release requires native amd64 acceptance.
 
 ```sh
 docker info --format '{{.Architecture}}'
-docker image inspect opencyber:0.5.0-private-beta.1-amd64 \
+docker image inspect ghcr.io/mitkox/opencyber:1.0.0-beta.1 \
   --format '{{.Os}}/{{.Architecture}}'
 ```
 
 An `exec format error` usually means an image/host architecture mismatch. Do
-not relabel the archive as arm64 or describe QEMU execution as native
-qualification. `install.sh` is a separate future qualified-image path; the
-current archive preview uses `beta-import.sh` and the launcher.
+not relabel the image as arm64 or describe QEMU execution as native
+qualification. The published beta image uses the launcher; the historical 0.5.0
+archive used `beta-import.sh`.
 
 ## Read-only rootfs and Chromium crashpad
 
@@ -203,7 +199,7 @@ If a Python-native tool fails on a source install, check that `playwright`, `req
 
 ## Devices, serial, and monitor mode
 
-Hardware integrations are supported for beta use in 0.5.0. Readiness and visibility do not
+Hardware integrations are supported for beta use in the 1.0.0 beta line. Readiness and visibility do not
 qualify a physical device. Include the device model/firmware, architecture,
 image digest, launcher flags and observed operation in a hardware report.
 

@@ -1,14 +1,14 @@
 # Operations
 
-Operate the 0.5.0 private pre-production beta in an authorized lab: hardened
+Operate the 1.0.0 beta in an authorized lab: hardened
 startup, hardware exposure, egress control, storage, health, replacement and
 recovery.
 Use [Beta testing](BETA_TESTING.md) for first setup and a synthetic exercise.
-The published private preview is `v0.5.0-private-beta.1` for Linux amd64. Import
-it with the supplied helper before using the local image reference below.
-The preview is unqualified; public/candidate gates and vendor/license follow-ups
-remain separate. Hardware integrations are supported for beta use; device
-qualification and production acceptance remain separate.
+The published image is `ghcr.io/mitkox/opencyber:1.0.0-beta.1` for Linux amd64;
+the 1.0.0-beta.2 source is the next candidate. The beta is unqualified;
+candidate gates and vendor/license follow-ups remain separate. Hardware
+integrations are supported for beta use; device qualification and production
+acceptance remain separate.
 
 > Operations decisions here assume you are authorized to test the targets the container can reach. The harness does not enforce authorization by itself.
 
@@ -31,7 +31,7 @@ name `opencyber` for a networked software-lab container; use unused names and
 the operator's authorized lab network:
 
 ```sh
-BETA_IMAGE=opencyber:0.5.0-private-beta.1-amd64
+BETA_IMAGE=ghcr.io/mitkox/opencyber:1.0.0-beta.1
 docker run -d --name opencyber \
   --restart unless-stopped \
   --cap-drop=ALL \
@@ -295,7 +295,7 @@ no earlier public version to recommend as a rollback target.
 
    ```sh
    OPENCYBER_IMAGE=ghcr.io/mitkox/opencyber-beta-candidates \
-   bash install.sh --version 0.5.0 --digest BETA_PLATFORM_DIGEST
+   bash install.sh --version 1.0.0-beta.2 --digest BETA_PLATFORM_DIGEST
    ```
 
 The installer preserves the current managed container as
@@ -321,9 +321,9 @@ There is no separate rollback command.
 - A failed installer replacement attempts to restore the previous managed
   container automatically. Inspect its state if the run was interrupted.
 - After a successful replacement, reinstall a previously retained version and
-  matching digest only if its data compatibility is known. During private beta,
-  consult the maintainer before selecting a previous candidate. There is no
-  earlier public release to recommend as a downgrade target.
+  matching digest only if its data compatibility is known. During the beta,
+  consult the maintainer before selecting a previous candidate. The published
+  beta.1 image is the current baseline; a beta.2 image is not published.
 
 - The workspace volume is untouched. Process-scoped browser and serial sessions are gone on any restart; persisted network logs and serial transcripts remain.
 - Keep the image digest and its SBOM/attestation record for every beta run;
