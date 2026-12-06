@@ -1,7 +1,7 @@
 # Optional real-device qualification
 
-Real-device evidence is optional for the 0.5.0 private pre-production beta and
-the planned first public prerelease. Hardware integrations are supported for
+Real-device evidence is optional for the 1.0.0 beta and is not required for
+software publication. Hardware integrations are supported for
 beta use; qualification identifies the device, firmware, host architecture and
 operations actually tested against a candidate. The following checklist applies when adding
 optional qualification; software publication does not require this bundle.

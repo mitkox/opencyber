@@ -26,4 +26,10 @@ for _ in {1..30}; do
   sleep 0.2
 done
 [[ "$ready" == true ]] || { echo "PoC fixture did not become ready" >&2; exit 1; }
-python3 "$script_directory/poc-lab-run.py" --mode image --container "$container" --json-out "$output"
+expected_version="$(docker image inspect "$image" --format '{{ index .Config.Labels "com.opencyber.harness.version" }}')"
+[[ -n "$expected_version" && "$expected_version" != "<no value>" ]] || {
+  echo "image has no com.opencyber.harness.version label" >&2
+  exit 1
+}
+EXPECTED_VERSION="$expected_version" python3 "$script_directory/poc-lab-run.py" \
+  --mode image --container "$container" --json-out "$output"

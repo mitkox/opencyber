@@ -1,5 +1,44 @@
 # Release OpenCyber Harness
 
+## 1.0.0-beta.2 source
+
+`1.0.0-beta.2` prepares the next public amd64 beta source. It is not a
+published image or release: the published delivery remains
+`ghcr.io/mitkox/opencyber:1.0.0-beta.1` at its recorded digest and its release
+assets remain unchanged.
+
+The beta.2 source refreshes Playwright to 1.65.1, Go to 1.27.4, the Rust and
+Debian build bases, the pinned GitHub Actions and ruff-pre-commit, and tracks
+Kali's Ghidra 12.2 Bouncy Castle release. It also pins the server, analysis and
+checkov virtualenvs to Python 3.13 and makes them self-contained because current
+Kali rolling defaults `python3` to 3.14 and sharing that interpreter's compiled
+site packages with a 3.13 venv risks ABI mismatches. The optional kube-hunter
+adapter stays on the distro interpreter because its pinned `netifaces`
+dependency has no 3.13 wheel and would need a compiler. No MCP tools were added
+or removed; the catalog remains 253 tools (171 executable-backed, 82 native).
+
+| Component | beta.2 value |
+| --- | --- |
+| OpenCyber Harness | `1.0.0-beta.2` |
+| Python | 3.11–3.13 supported; server, analysis and checkov venvs use a self-contained 3.13. The optional kube-hunter adapter stays on the distro interpreter because its pinned `netifaces` has no 3.13 wheel. |
+| MCP Python SDK | `mcp==2.3.0` in the image, `mcp>=2.3,<3` for source installs |
+| Playwright | `1.65.1` (system Chromium binary) |
+| requests | `2.34.2` in the image venv |
+| Analysis stack | `angr==10.0.0`, `volatility3==2.28.0`, `bitstring==4.3.1` |
+| Go build base | `golang:1.27.4-bookworm` |
+| Rust build base | `rust:1.99-bookworm` (digest refresh) |
+| Debian build base | `debian:bookworm` digest `1d04200` |
+| Kali runtime base | Existing digest; current rolling packages include Ghidra 12.2 with Bouncy Castle 1.86 |
+| Action pins | `anchore/sbom-action/download-syft`, `sigstore/cosign-installer` |
+| Pre-commit | `ruff-pre-commit` 0.17.4 |
+| MCP catalog | 253 tools: 171 executable-backed, 82 native |
+
+Publishing beta.2 requires a new candidate built from this source, the checks
+in "Build qualified candidates privately", a recorded decision for the current
+HIGH findings, and matching image, SBOM, license and corresponding-source
+evidence. Do not rebuild in place, overwrite the beta.1 bytes or move the
+`v1.0.0-beta.1` tag.
+
 ## 1.0.0-beta.1 public beta
 
 `v1.0.0-beta.1` is the first public beta, Linux amd64 only. The image
@@ -15,11 +54,12 @@ no CI attestations.
 
 The remainder of this page describes the earlier 0.5.0 private preview and the
 canonical candidate tooling. Where it says both architectures or a private-only
-publication, it is historical for 0.5.0; 1.0.0-beta.1 is amd64-only and public.
+publication, it is historical for 0.5.0; the 1.0.0 beta line is amd64-only and
+public.
 
 # Release OpenCyber Harness 0.5.0
 
-0.5.0 is currently a **private pre-production beta**. The full-toolkit
+0.5.0 was a **private pre-production beta**. The full-toolkit
 `v0.5.0-private-beta.1` amd64 preview is published privately; it is not a
 qualified candidate or public release. Keep the repository and candidate
 package private. The maintainer adds beta users; this guide does not authorize

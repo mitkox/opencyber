@@ -4,7 +4,7 @@ The connection examples use the current beta guide's container name,
 `opencyber-beta`. Complete [beta setup](BETA_TESTING.md) first; substitute your
 container name if you chose a different one. The MCP server ID stays `opencyber`.
 
-Connect a local MCP client to the 0.5.0 private pre-production beta over stdio. For installation, a synthetic first exercise and a bug-report checklist, begin with [BETA_TESTING.md](BETA_TESTING.md).
+Connect a local MCP client to the 1.0.0 beta over stdio. For installation, a synthetic first exercise and a bug-report checklist, begin with [BETA_TESTING.md](BETA_TESTING.md).
 
 > Connect OpenCyber Harness only to systems you own or are explicitly authorized to assess. The client supplies capability; it does not grant permission.
 
@@ -23,9 +23,9 @@ not add `-t`, paste prompts into it, or expose a container port.
 
 ## Python SDK requirement
 
-OpenCyber 0.5.0 uses the MCP Python SDK `mcp>=2.3,<3` and the `MCPServer` API. Source installs must use this range; the removed `mcp.server.fastmcp.FastMCP` API is no longer supported. Python 3.11 through 3.13 remain supported.
+OpenCyber 1.0.0-beta.2 uses the MCP Python SDK `mcp>=2.3,<3` and the `MCPServer` API. Source installs must use this range; the removed `mcp.server.fastmcp.FastMCP` API is no longer supported. Python 3.11 through 3.13 remain supported.
 
-The SDK major version is separate from the MCP wire protocol revision negotiated at initialization. Existing stdio client launch commands and the `oc_*` tool names remain the same; a client does not need the Python SDK to connect. The server advertises its OpenCyber version (`0.5.0`), not the installed SDK version.
+The SDK major version is separate from the MCP wire protocol revision negotiated at initialization. Existing stdio client launch commands and the `oc_*` tool names remain the same; a client does not need the Python SDK to connect. The server advertises its OpenCyber version (`1.0.0-beta.2`), not the installed SDK version.
 
 For Python callers invoking the server in-process, use `await mcp.call_tool(name, arguments)` and read the returned `CallToolResult.structured_content`. Protocol JSON continues to use `structuredContent`, `inputSchema`, `outputSchema`, and the standard camelCase annotation names. See the [official SDK migration guide](https://github.com/modelcontextprotocol/python-sdk/blob/main/docs/migration.md).
 
@@ -39,7 +39,7 @@ docker exec -i opencyber-beta opencyber-mcp
 
 The `-i` flag is required. It keeps stdin open for the JSON-RPC stream. Without it, the server sees end-of-file and exits.
 
-There is no HTTP, SSE, or Streamable HTTP transport in 0.5.0. Do not map a port; there is nothing to connect to.
+There is no HTTP, SSE, or Streamable HTTP transport in 1.0.0-beta.2. Do not map a port; there is nothing to connect to.
 
 Before wiring a client, confirm the server starts and every required catalog executable resolves; optional integrations are listed separately:
 

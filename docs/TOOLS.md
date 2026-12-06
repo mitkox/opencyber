@@ -2,7 +2,7 @@
 
 # Tool reference
 
-OpenCyber Harness 1.0.0-beta.1 exposes **253 MCP tools**:
+OpenCyber Harness 1.0.0-beta.2 exposes **253 MCP tools**:
 171 executable-backed tools and 82 native tools.
 
 Contract digest: `d1fb0fec454e3c637c4ebc107afc15cedaca0b3e1e193c9377631b8feed45281`. A running server reports the digest it

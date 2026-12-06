@@ -1,11 +1,11 @@
 # OpenCyber Harness user guide
 
-Use the assigned 0.5.0 private beta candidate for authorized lab assessments
-and evidence analysis once it is cleared for distribution.
-Start with [Beta testing](BETA_TESTING.md) for installation, a client connection
-and a synthetic first result. Repository access is by invitation; image access
-also needs package permission and a maintainer-provided platform digest. A
-source install or local image build remains an unqualified development build.
+Use the published 1.0.0-beta.1 image for authorized lab assessments and evidence
+analysis. The 1.0.0-beta.2 source is the next candidate; a beta.2 image is not
+published. Start with [Beta testing](BETA_TESTING.md) for installation, a client
+connection and a synthetic first result. The repository and the beta.1 image
+are public. A source install or local image build remains an unqualified
+development build.
 The examples here are MCP tool calls, not shell
 commands, unless the block is marked `sh`. Replace `eng_...` and session IDs
 with values returned by your running server.
@@ -249,7 +249,7 @@ Chromium runs with `--no-sandbox` inside the container. A malicious page is insi
 
 ## Hardware and the physical layer
 
-Hardware integrations are supported for beta use in 0.5.0. Device-specific
+Hardware integrations are supported for beta use in the 1.0.0 beta line. Device-specific
 qualification is recorded separately. A successful inventory, a PTY test or an installed tool does not
 qualify a physical device. Test only your own fixtures and report the actual
 device, firmware, architecture and image digest used.
@@ -263,13 +263,13 @@ oc_hardware_plan(domain="sdr", target="", objective="")
 ```
 
 `oc_hardware_readiness` reports per-domain status and the exact host `docker run`
-flags needed for missing devices. Import the archive using the
-[beta guide](BETA_TESTING.md), then run the launcher from the extracted
-`source-c120197/opencyber` directory with explicit fresh container and volume
-names. Device access requires the operator's authorization.
+flags needed for missing devices. Pull the published image using the
+[beta guide](BETA_TESTING.md), then run the launcher from the repository
+checkout with explicit fresh container and volume names. Device access requires
+the operator's authorization.
 
 ```sh
-BETA_IMAGE=opencyber:0.5.0-private-beta.1-amd64
+BETA_IMAGE=ghcr.io/mitkox/opencyber:1.0.0-beta.1
 bash scripts/opencyber-run.sh --image "$BETA_IMAGE" --profile sdr --dry-run \
   --name opencyber-sdr --volume opencyber-sdr
 bash scripts/opencyber-run.sh --image "$BETA_IMAGE" --profile serial \

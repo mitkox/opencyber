@@ -1,18 +1,67 @@
 # Offline and airgapped beta use
 
-The published [v0.5.0-private-beta.1 private preview](https://github.com/mitkox/opencyber/releases/tag/v0.5.0-private-beta.1)
-supplies the full toolkit for native **Linux amd64**. Its frozen source is
-`c1201976caf49c45068bb507032aee75e4509e20`, and its local image tag is
-`opencyber:0.5.0-private-beta.1-amd64`. It is an **unqualified private preview**:
-vendor reviews and license metadata remain unresolved, and amd64-only platform
-physical hardware, live Oracle/PDB workflows and production are unqualified.
-Private access does not waive component terms. See [RELEASE.md](RELEASE.md)
-for the recorded evidence and the separate qualified-candidate gates.
+The published beta image is `ghcr.io/mitkox/opencyber:1.0.0-beta.1` for native
+**Linux amd64**. The `1.0.0-beta.2` source is the next candidate; a beta.2 image
+is not published. The beta is **unqualified**: vendor reviews and license
+metadata remain unresolved, and physical hardware and production are
+unqualified. Repository access does not waive component terms. See
+[RELEASE.md](RELEASE.md) for the recorded evidence and the separate
+qualified-candidate gates.
 
-## Download and import the published preview
+## Export and import the published beta
 
-After accepting the maintainer's repository Read invitation, download all
-**38 release assets, about 13.3 GB**, while connected. No GHCR access is needed:
+On a connected native Linux amd64 host with Bash and Python 3, pull the image,
+clone the source for the helper and create a self-contained bundle:
+
+```sh
+docker pull ghcr.io/mitkox/opencyber:1.0.0-beta.1
+git clone https://github.com/mitkox/opencyber.git
+cd opencyber
+./scripts/opencyber-airgap.sh export \
+  --image ghcr.io/mitkox/opencyber:1.0.0-beta.1 \
+  --output /media/usb/opencyber
+```
+
+Carry the whole output directory to the offline host. On the airgapped side,
+verify and import it:
+
+```sh
+./scripts/opencyber-airgap.sh verify --input /media/usb/opencyber
+./scripts/opencyber-airgap.sh import --input /media/usb/opencyber
+```
+
+The import verifies the archive checksum and runs `opencyber-doctor --quiet`
+before declaring success. It performs no pulls. Start the imported image with
+the launcher, using unused container and volume names:
+
+```sh
+if docker container inspect opencyber-beta >/dev/null 2>&1 || \
+   docker volume inspect opencyber-beta >/dev/null 2>&1; then
+  echo "opencyber-beta already exists; choose unused container and volume names" >&2
+else
+  bash scripts/opencyber-run.sh \
+    --profile blue-team --offline \
+    --image ghcr.io/mitkox/opencyber:1.0.0-beta.1 \
+    --name opencyber-beta --volume opencyber-beta
+fi
+```
+
+The blue-team profile disables networking and device passthrough. Connect an
+MCP client with `docker exec -i opencyber-beta opencyber-mcp` (no PTY), and
+follow [BETA_TESTING.md](BETA_TESTING.md) for a synthetic first exercise.
+Offline mode is a feature flag, not an egress firewall; see
+[SECURITY_MODEL.md](SECURITY_MODEL.md).
+
+### Historical: 0.5.0 private archive preview
+
+The earlier [v0.5.0-private-beta.1 private preview](https://github.com/mitkox/opencyber/releases/tag/v0.5.0-private-beta.1)
+remains frozen at source `c1201976caf49c45068bb507032aee75e4509e20` with local
+tag `opencyber:0.5.0-private-beta.1-amd64`. The following instructions apply
+only to that preview; they are not the current beta path.
+
+After accepting the maintainer's historical repository Read invitation,
+download all **38 release assets, about 13.3 GB**, while connected. No GHCR
+access is needed:
 
 ```sh
 gh auth login
@@ -100,31 +149,29 @@ the frozen published preview. Do not rebuild or replace its published assets,
 tag or source snapshot. A local build is a development artifact.
 
 ```sh
-gh auth login
 gh repo clone mitkox/opencyber
 cd opencyber
-git switch --detach BETA_SOURCE_COMMIT
-docker build --provenance=false -t opencyber:0.5.0 .
+docker build --platform linux/amd64 --provenance=false -t opencyber:1.0.0-beta.2 .
 
 # Optional: bake a local NVD CVE index for offline oc_cve_lookup.
 docker build \
+  --platform linux/amd64 \
   --build-arg OPENCYBER_CVE_YEARS="2024 2025 2026" \
-  -t opencyber:0.5.0-cve .
+  -t opencyber:1.0.0-beta.2-cve .
 
-docker run --rm --entrypoint opencyber-doctor opencyber:0.5.0
-docker run --rm --entrypoint opencyber-assets opencyber:0.5.0 --verify
+docker run --rm --entrypoint opencyber-doctor opencyber:1.0.0-beta.2
+docker run --rm --entrypoint opencyber-assets opencyber:1.0.0-beta.2 --verify
 ```
 
-Replace `BETA_SOURCE_COMMIT` with the maintainer-provided full source commit
-SHA. These build commands produce local development images. Building and
-passing doctor does not authorize distribution of an image while license
-metadata remains unresolved.
+These build commands produce local development images. Building and passing
+doctor does not authorize distribution of an image while license metadata
+remains unresolved.
 
 `opencyber-doctor` exits non-zero when required tooling or offline assets are
 missing. A local doctor pass is useful development evidence; release acceptance
-also requires vulnerability, license, provenance and both native-platform
-checks. Prefer the exact qualified candidate digest supplied by the maintainer
-for private beta testing.
+also requires vulnerability, license, provenance and native amd64 checks.
+Prefer the published beta.1 image or an exact qualified candidate digest when
+one is supplied.
 
 For a custom export, carry the image, matching source/compliance records and
 checksums described below. Carry the launcher source too if using it to start
@@ -137,14 +184,14 @@ script copies a local `sbom/` directory when it exists but does not create one:
 
 ```sh
 # Optional, on the connected source checkout. Requires syft and the Python dev environment.
-./scripts/generate-sbom.sh opencyber:0.5.0 sbom
+./scripts/generate-sbom.sh opencyber:1.0.0-beta.2 sbom
 ```
 
 Then export, verify, and import:
 
 ```sh
 # Connected side
-./scripts/opencyber-airgap.sh export --image opencyber:0.5.0 --output /media/usb/opencyber
+./scripts/opencyber-airgap.sh export --image opencyber:1.0.0-beta.2 --output /media/usb/opencyber
 
 # Airgapped side
 ./scripts/opencyber-airgap.sh verify --input /media/usb/opencyber
@@ -189,7 +236,7 @@ For an evidence-only beta session, the blue-team profile provides a complete
 no-network command:
 
 ```sh
-./scripts/opencyber-run.sh --profile blue-team --image opencyber:0.5.0
+./scripts/opencyber-run.sh --profile blue-team --image opencyber:1.0.0-beta.2
 ```
 
 It adds `--network none`, drops every capability and asserts offline mode.
@@ -197,8 +244,8 @@ For an internal lab that needs network access, the launcher and installer can
 assert the offline feature switch while retaining their usual network setup:
 
 ```sh
-./scripts/opencyber-run.sh --offline --profile software --image opencyber:0.5.0
-OPENCYBER_IMAGE=opencyber bash install.sh --offline --version 0.5.0
+./scripts/opencyber-run.sh --offline --profile software --image opencyber:1.0.0-beta.2
+OPENCYBER_IMAGE=opencyber bash install.sh --offline --version 1.0.0-beta.2
 ```
 
 Choose one startup method. These examples use the local repository

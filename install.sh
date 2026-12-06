@@ -2,7 +2,7 @@
 
 set -Eeuo pipefail
 
-readonly DEFAULT_VERSION="1.0.0-beta.1"
+readonly DEFAULT_VERSION="1.0.0-beta.2"
 readonly DEFAULT_IMAGE="ghcr.io/mitkox/opencyber"
 readonly DEFAULT_CONTAINER="opencyber"
 readonly DEFAULT_VOLUME="opencyber-workspace"
@@ -29,7 +29,7 @@ Usage:
   install.sh --uninstall [--purge-workspace]
 
 Options:
-  --version VERSION     Install a specific release (default: 1.0.0-beta.1).
+  --version VERSION     Install a specific release (default: 1.0.0-beta.2).
   --digest SHA256       Pin the image by digest instead of tag (sha256:<64 hex>).
   --uninstall           Remove the installer-managed OpenCyber container.
   --purge-workspace     Also remove its Docker volume during uninstall.

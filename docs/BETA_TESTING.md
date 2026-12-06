@@ -1,8 +1,9 @@
-# Start beta testing 1.0.0-beta.1
+# Start beta testing 1.0.0-beta.2
 
-The first public beta is `ghcr.io/mitkox/opencyber:1.0.0-beta.1`, Linux amd64
-only. The image is public; no repository invitation is needed. arm64 is not
-supported.
+The current beta source is `1.0.0-beta.2`, Linux amd64 only. The published
+image is still `ghcr.io/mitkox/opencyber:1.0.0-beta.1`; a beta.2 image has not
+been published. The repository and the beta.1 image are public, so no
+invitation is needed. arm64 is not supported.
 
 ```sh
 docker pull ghcr.io/mitkox/opencyber:1.0.0-beta.1
@@ -18,6 +19,13 @@ accepted for this beta. Hardware and production acceptance remain open. The
 `compliance/unknown-license-components.txt`; recording them does not waive
 third-party terms.
 
+The 1.0.0-beta.2 source refreshes Playwright to 1.65.1, Go to 1.27.4, the Rust
+and Debian build bases, the pinned GitHub Actions and ruff-pre-commit, and
+tracks Kali's Ghidra 12.2 Bouncy Castle release. It adds no MCP tools; the
+catalog remains 253 tools. See [CHANGELOG.md](../CHANGELOG.md). A beta.2 image
+is a candidate until the release gates in [RELEASE.md](RELEASE.md) are met and
+the promoted digest is published.
+
 Testers run their own local copies. Do not connect an untrusted tester to a
 maintainer's Docker socket, backend, workspace, approval keys or host
 credentials. Use synthetic evidence first, a separate workspace volume, no host
@@ -26,82 +34,25 @@ directory mounts or devices, and the network-disabled profile below.
 ## What you need
 
 - A native Linux `amd64` Docker engine, and a user who can already run
-  `docker info`. This preview is amd64-only; arm64 is not supported.
-- Bash and Python 3 on the Docker host. GitHub CLI (`gh`) is needed only on
-  the connected download machine.
-- Read access to `mitkox/opencyber` and all 38 private release assets
-  (13,310,405,014 bytes, about 13.3 GB). Allow additional space for the assembled
-  image archive, Docker's expanded image, evidence and any source assembly.
+  `docker info`. This beta is amd64-only; arm64 is not supported.
+- Bash, Python 3 and a checkout of the public repository for the launcher
+  script.
 - An MCP client that can launch a local stdio server. OpenCyber supplies tools;
   the client supplies the agent and model.
-
-The repository belongs to the `mitkox` organization. External beta testers
-join as **outside collaborators with Read access**. You can browse, clone and
-download the complete reviewed source, read documentation and report issues;
-you cannot push or change repository settings. Organization membership is not
-required. The private release download uses that repository access directly;
-no GHCR token, Docker login or package grant is needed. Keep the assets private
-and retain all original license, source and use restrictions; see
-[vendor terms](BETA_VENDOR_TERMS.md). Maintainers: see [beta access](BETA_ACCESS.md).
 
 This first exercise needs no hardware, target credentials, API keys or PoC
 signing key. It writes and analyzes one synthetic log without contacting a
 target. The launch command below uses the
-[blue-team profile](BLUE_TEAM.md#start-an-isolated-case), with no container network.
+[blue-team profile](BLUE_TEAM.md#start-an-isolated-case), with no container
+network.
 
-## 1. Download, verify and start the preview
+## 1. Start the published image
 
-Authenticate with the GitHub account that received the invitation:
-
-```sh
-gh auth login
-gh release download v0.5.0-private-beta.1 \
-  --repo mitkox/opencyber --dir opencyber-beta
-```
-
-For an offline machine, transfer the **whole `opencyber-beta` folder**. Keep
-all 14 numbered image/source parts, checksum lists, helper, source snapshot,
-notices, SBOMs and metadata together. The numbered parts are no larger than
-1 GiB each. Do not extract or load individual parts.
-
-On the Linux amd64 Docker host, use a normal Linux filesystem with room for
-the assembled files:
+Clone the source for the launcher and documentation:
 
 ```sh
-cd opencyber-beta
-bash beta-import.sh --verify-only
-bash beta-import.sh
-```
-
-`--verify-only` checks the downloaded parts and metadata without assembling
-archives or using Docker. The default command verifies and assembles the image,
-checks the complete archive hash, and imports it with `docker load`. It checks
-the platform, RootFS layers, runtime configuration and source/version labels.
-Doctor and the strict MCP self-test then run in disposable containers with no
-network, capabilities, devices or host directory mounts, a read-only root and
-temporary scratch directories. The helper installs nothing, makes no pulls or
-network requests, and creates no persistent container or workspace volume.
-
-An existing archive or image tag is reused only when it matches the recorded
-identity. A mismatch stops the helper and preserves the existing bytes or tag.
-A pre-existing `.partial` file is preserved; inspect and move or remove that
-incomplete file before retrying. Keep the original parts until import passes.
-Checksums detect damaged or changed bytes; obtain the bundle and its expected
-identity through the maintainer's authenticated release.
-
-To assemble the captured third-party source archive as well, allow more disk
-space and run:
-
-```sh
-bash beta-import.sh --assemble-source
-```
-
-The complete first-party archive is already supplied. Extract it into a **new**
-directory:
-
-```sh
-mkdir source-c120197
-tar -xzf opencyber-source-c120197.tar.gz -C source-c120197
+git clone https://github.com/mitkox/opencyber.git
+cd opencyber
 ```
 
 Use unused container and volume names. If either name exists, choose different
@@ -112,9 +63,9 @@ if docker container inspect opencyber-beta >/dev/null 2>&1 || \
    docker volume inspect opencyber-beta >/dev/null 2>&1; then
   echo "opencyber-beta already exists; choose unused container and volume names" >&2
 else
-  bash source-c120197/opencyber/scripts/opencyber-run.sh \
+  bash scripts/opencyber-run.sh \
     --profile blue-team --offline \
-    --image opencyber:0.5.0-private-beta.1-amd64 \
+    --image ghcr.io/mitkox/opencyber:1.0.0-beta.1 \
     --name opencyber-beta --volume opencyber-beta
 fi
 ```
@@ -123,9 +74,8 @@ This creates container `opencyber-beta` and persistent workspace volume
 `opencyber-beta`. The blue-team profile disables container networking,
 capabilities and device passthrough. Other profiles retain the image's tools
 but require the operator's authorization for real targets, network exposure
-or hardware. See [Install](INSTALL.md) for the development path and future
-qualified candidates. Repository documentation may advance while the supplied
-source snapshot and image remain frozen at `c120197`.
+or hardware. See [Install](INSTALL.md) for the installer and source-build
+paths.
 
 Check readiness:
 
@@ -134,13 +84,31 @@ docker exec opencyber-beta opencyber-doctor --json
 docker exec -e OPENCYBER_STRICT_CATALOG=1 opencyber-beta opencyber-mcp --self-test
 ```
 
-Both commands should exit 0. Doctor should report `status: "ok"` with no problems; the self-test's
-`catalog.matches` should be `true` in default full mode. Optional integrations
-may be unavailable and are listed separately from `missing_required_tools`,
-which should be empty. A healthy container does not prove that a passed-through
-device works.
+Both commands should exit 0. Doctor should report `status: "ok"` with no
+problems; the self-test's `catalog.matches` should be `true` in default full
+mode. Optional integrations may be unavailable and are listed separately from
+`missing_required_tools`, which should be empty. A healthy container does not
+prove that a passed-through device works.
 
 If a check fails, stop here and use [Troubleshooting](TROUBLESHOOTING.md).
+
+### Optional: build the beta.2 candidate source
+
+Building the beta.2 source locally is a development path, not a published
+release. Use the same platform, Dockerfile and arguments as the release
+procedure, then run the checks above against the local tag:
+
+```sh
+docker build --platform linux/amd64 --target runtime -t opencyber:1.0.0-beta.2 .
+bash scripts/opencyber-run.sh \
+  --profile blue-team --offline \
+  --image opencyber:1.0.0-beta.2 \
+  --name opencyber-beta2 --volume opencyber-beta2
+```
+
+The local image is unqualified. Do not describe it as the published beta or
+share it as a release candidate without the matching SBOM, license and source
+evidence.
 
 ## 2. Connect your MCP client
 
@@ -170,7 +138,7 @@ protocol. Starting the command in a terminal opens a protocol stream, not an
 interactive chat.
 
 Ask the client to call `oc_catalog()` and `oc_doctor()`. In default full mode
-the catalog advertises 254 tools. Tool availability depends on the image;
+the catalog advertises 253 tools. Tool availability depends on the image;
 registered optional adapters can return `integration_unavailable` with a
 remediation. Do not ask the agent to install missing integrations automatically.
 
@@ -232,54 +200,17 @@ Read [PoC chains](POC_CHAINS.md) before using approval-gated execution.
 
 ## 4. Send a useful report
 
-Use the private repository's [bug report form](https://github.com/mitkox/opencyber/issues/new/choose)
-for ordinary defects. Other invited collaborators may read those reports.
-Email suspected vulnerabilities or conduct concerns privately to
-[tech@mitkox.com](mailto:tech@mitkox.com); follow [Security](../SECURITY.md)
-for the security report details. Keep exploit details and secrets out of issues.
+Use the public [bug report form](https://github.com/mitkox/opencyber/issues/new/choose)
+for ordinary defects. Email suspected vulnerabilities or conduct concerns
+privately to [tech@mitkox.com](mailto:tech@mitkox.com); follow
+[Security](../SECURITY.md) for the security report details. Keep exploit
+details and secrets out of issues.
 
-Include:
-
-- Source commit, host architecture, Docker version, image reference/digest and
-  MCP client version. Identify a source install or local image build as such.
-- The tool name and minimal synthetic arguments needed to reproduce it.
-- Expected and observed results, including `error.code`, `coverage` and
-  `limitations` when present.
-- Whether the failure repeats in a fresh engagement, and which setup step
-  first failed.
-
-These commands collect a small starting record:
+Include the image reference and local image identity, for example:
 
 ```sh
-docker version --format '{{.Server.Version}}'
-docker info --format '{{.Architecture}}'
-docker inspect --format '{{.Config.Image}} {{.Image}}' opencyber-beta
-docker exec opencyber-beta opencyber-doctor --json > beta-doctor.json
-docker exec -e OPENCYBER_STRICT_CATALOG=1 opencyber-beta opencyber-mcp --self-test > beta-self-test.json
+docker image inspect ghcr.io/mitkox/opencyber:1.0.0-beta.1 \
+  --format '{{.Id}} {{.RepoDigests}}'
 ```
 
-Review and redact those files before attaching them. Device serial numbers,
-paths, target data and credentials can appear in diagnostics and tool results.
-Share a synthetic reproduction instead of an engagement workspace, HTTP/browser
-state or a full `docker inspect` dump. MCP server stderr is normally in the
-client's server log; `docker logs opencyber-beta` does not collect a separate
-`docker exec` session's stderr.
-
-## 5. Stop or remove the beta
-
-```sh
-docker stop opencyber-beta
-docker start opencyber-beta
-```
-
-To stop and remove the launcher-created container while keeping its evidence:
-
-```sh
-docker stop opencyber-beta
-docker rm opencyber-beta
-```
-
-The named workspace volume `opencyber-beta` remains. Do not use installer
-uninstall commands for this launcher-created container. Removing the volume
-destroys every engagement in it; only do so explicitly after saving anything
-you need. See [Install](INSTALL.md#uninstall) for that destructive command.
+Remove target data, credentials and workspace contents before posting.

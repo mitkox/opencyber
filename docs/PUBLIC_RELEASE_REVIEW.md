@@ -1,7 +1,11 @@
-# OpenCyber 0.5.0 public release review
+# OpenCyber 0.5.0 historical release review
+
+> Historical record for the 0.5.0 private preview. The current published beta is
+> 1.0.0-beta.1; 1.0.0-beta.2 is the next source candidate. The statements below
+> describe the 0.5.0 review scope, not the current beta image.
 
 This records source review and validation toward the first open-source prerelease.
-0.5.0 is currently a private pre-production beta; no public release is claimed.
+0.5.0 was a private pre-production beta; at the time no public release was claimed.
 It is separate from native image qualification, optional operator hardware evidence and public digest acceptance. Software,
 source integrity and public acceptance remain required; hardware integrations are supported for beta use, with device qualification recorded separately.
 

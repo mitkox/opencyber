@@ -279,13 +279,11 @@ the pull request resolves it.
 
 ## Pull request process
 
-1. During private beta, accept the maintainer's repository invitation and
-   authenticate with `gh auth login`. Clone with `gh repo clone mitkox/opencyber`.
-   External beta testers receive **Read** access and can report issues without
-   pushing changes. Ask the maintainer for contributor access before submitting
-   code. Private forking is disabled for the beta; never copy private source into
-   a public repository. Authorized contributors branch from `main` and submit a
-   pull request. See [beta access](docs/BETA_ACCESS.md) for invitation management.
+1. Clone the public repository with `gh repo clone mitkox/opencyber` and branch
+   from `main`. External beta testers can report issues without pushing changes.
+   Authorized contributors submit a pull request. See
+   [beta access](docs/BETA_ACCESS.md) for the public beta and the historical
+   private-preview guidance.
 2. Make the change, add tests, and run `make check`.
 3. Fill in the pull request template, including the security-impact section.
 4. Open the pull request and wait for CI. The suite must pass on all supported
@@ -295,10 +293,10 @@ the pull request resolves it.
 6. A maintainer merges the change. Do not merge your own pull request unless
    you have been explicitly asked to.
 
-The organization currently uses GitHub Free. GitHub rejected enforcement for
-this private repository, so branch protection is deferred by the maintainer.
-The review and current-head CI requirements above remain the manual merge
-policy; do not describe them as enforced branch rules.
+`main` is protected: a pull request needs one approving review, the last push
+must be approved, review threads must be resolved, and stale reviews are
+dismissed on a new push. Required status checks come from the CI workflow.
+Do not bypass or describe those rules as optional.
 
 Small documentation fixes may be merged with a lighter review, but they still
 need a sign-off and must not introduce claims that the code does not support.
@@ -309,14 +307,14 @@ need a sign-off and must not introduce claims that the code does not support.
 scripts, the Dockerfile, and the publish workflow carry aliases that must agree.
 
 1. Record the current beta or release state in [CHANGELOG.md](CHANGELOG.md).
-   Keep the repository and candidate packages private during beta; the
-   maintainer manages tester invitations. The first public
-   history starts at 0.5.0; retain previous private development history only in
-   the private development repository.
+   The source repository and the published beta image are public; candidate
+   packages and qualification evidence remain separate. Public history starts
+   at 0.5.0; do not import private development history.
 2. Bump `__version__`, then update every alias checked by the version script:
    `Dockerfile`, `install.sh`, `scripts/opencyber-run.sh`,
-   `scripts/opencyber-airgap.sh`, `scripts/publish-image.sh`, and
-   `.github/workflows/publish-container.yml`.
+   `scripts/opencyber-airgap.sh`, `scripts/publish-image.sh`,
+   `scripts/airgap-tools-image.sh`, `scripts/airgap-tools-lab.py`, and the
+   candidate and publish workflow defaults.
 3. Run the release gate:
 
    ```sh
@@ -327,7 +325,7 @@ scripts, the Dockerfile, and the publish workflow carry aliases that must agree.
 4. Build the image and verify it before tagging:
 
    ```sh
-   docker build -t opencyber:X.Y.Z .
+   docker build --platform linux/amd64 --target runtime -t opencyber:X.Y.Z .
    docker run --rm --entrypoint opencyber-doctor opencyber:X.Y.Z --json
    docker run --rm --entrypoint opencyber-mcp opencyber:X.Y.Z --self-test
    docker run --rm --entrypoint opencyber-assets opencyber:X.Y.Z --verify --json
@@ -335,13 +333,13 @@ scripts, the Dockerfile, and the publish workflow carry aliases that must agree.
    ```
 
 5. Follow [the release procedure](docs/RELEASE.md). Native candidate builds run
-   separately from future public publication. Freeze the artifact selection,
+   separately from publication. Freeze the artifact selection,
    record hardware as unqualified unless complete optional device evidence is
    supplied, and promote qualified beta images only after software, license and
    source gates pass. The separately published private preview is explicitly
    unqualified, with its pending reviews recorded in the release bundle.
-   Public publication requires a later maintainer decision. The eventual
-   0.5.0 GitHub release remains a prerelease; no moving image alias advances.
+   Public publication requires a later maintainer decision. The published
+   beta.1 GitHub release remains a prerelease; no moving image alias advances.
    Never rebuild during promotion or overwrite existing release bytes.
 
 Do not describe an image as qualified when its doctor report is degraded or

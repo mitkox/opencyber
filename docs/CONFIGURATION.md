@@ -1,4 +1,4 @@
-# Configuration for 0.5.0
+# Configuration for 1.0.0-beta.2
 
 Every `OPENCYBER_*` setting: its default, where it is read, what it changes, and the security consequence.
 
@@ -276,34 +276,32 @@ These are consumed by `install.sh` and `scripts/opencyber-run.sh`; they are not 
 
 | Variable | Used by | Default | Effect |
 | --- | --- | --- | --- |
-| `OPENCYBER_VERSION` | `install.sh` | `0.5.0` | Release to install. Must match `X.Y.Z` and the image's `com.opencyber.harness.version` label. |
+| `OPENCYBER_VERSION` | `install.sh` | `1.0.0-beta.2` | Release to install. Must match `X.Y.Z` or `X.Y.Z-prerelease` and the image's `com.opencyber.harness.version` label. |
 | `OPENCYBER_DIGEST` | `install.sh` | empty | Pin the image by digest (`sha256:` plus 64 lowercase hex characters). Equivalent to `--digest`; the command-line option wins when both are supplied. |
-| `OPENCYBER_IMAGE` | `install.sh`, `scripts/opencyber-run.sh` | `ghcr.io/mitkox/opencyber` (installer); `opencyber:0.5.0` (launcher) | Image repository or reference. |
+| `OPENCYBER_IMAGE` | `install.sh`, `scripts/opencyber-run.sh` | `ghcr.io/mitkox/opencyber` (installer); `opencyber:1.0.0-beta.2` (launcher) | Image repository or reference. |
 | `OPENCYBER_CONTAINER_NAME` | `install.sh`, `scripts/opencyber-run.sh` | `opencyber` | Container name. |
 | `OPENCYBER_VOLUME_NAME` | `install.sh`, `scripts/opencyber-run.sh` | `opencyber-workspace` | Docker volume mounted as the workspace. |
 | `OPENCYBER_WORKSPACE_PATH` | `scripts/opencyber-run.sh` only | `/workspace` | Container-side mount target for the workspace volume. It does not set `OPENCYBER_WORKSPACE` inside the container. |
 
 `OPENCYBER_WORKSPACE_PATH` deserves care: changing it to `/data` mounts the volume at `/data`, but the server still writes to `/workspace` because the image sets `OPENCYBER_WORKSPACE=/workspace`. Either leave it at `/workspace` or use a manual `docker run` that also passes `-e OPENCYBER_WORKSPACE=/data`.
 
-For the current private preview, follow [BETA_TESTING.md](BETA_TESTING.md)
-to import `opencyber:0.5.0-private-beta.1-amd64` and launch it with explicit
-`--image`, `--name opencyber-beta` and `--volume opencyber-beta` arguments.
-`install.sh` does not import the published split archives and does not manage
-that launcher-created container. Its defaults above describe the installer,
-not a currently published public image.
+For the published beta, follow [BETA_TESTING.md](BETA_TESTING.md) to pull
+`ghcr.io/mitkox/opencyber:1.0.0-beta.1` and launch it with explicit `--image`,
+`--name opencyber-beta` and `--volume opencyber-beta` arguments. The beta.2
+source is the next candidate; a beta.2 image is not published.
 
 ## Build arguments
 
 | Argument | Default | Effect |
 | --- | --- | --- |
-| `OPENCYBER_VERSION` | `0.5.0` | Sets the OCI version label and the `com.opencyber.harness.version` label. `scripts/check-version-consistency.py` keeps it equal to `src/opencyber/__init__.py`. |
+| `OPENCYBER_VERSION` | `1.0.0-beta.2` | Sets the OCI version label and the `com.opencyber.harness.version` label. `scripts/check-version-consistency.py` keeps it equal to `src/opencyber/__init__.py`. |
 | `OPENCYBER_CVE_YEARS` | empty | Space- or comma-separated NVD years. When non-empty, the build downloads those NVD 2.0 feeds, verifies their `.meta` SHA-256, and bakes `/usr/share/opencyber/cve/cve.sqlite` into the image. Empty keeps the image smaller and leaves `oc_cve_lookup` online-only. |
 
 ```sh
 docker build \
-  --build-arg OPENCYBER_VERSION=0.5.0 \
+  --build-arg OPENCYBER_VERSION=1.0.0-beta.2 \
   --build-arg OPENCYBER_CVE_YEARS="2024 2025 2026" \
-  -t opencyber:0.5.0-cve .
+  -t opencyber:1.0.0-beta.2-cve .
 ```
 
 The candidate-build workflow does not pass `OPENCYBER_CVE_YEARS`, so release images do not include the optional CVE database. Mount one at `OPENCYBER_CVE_DB` or build a local variant if you need offline CVE lookups.
@@ -313,11 +311,11 @@ The candidate-build workflow does not pass `OPENCYBER_CVE_YEARS`, so release ima
 Hardened, scope-enforced, with fatal executor audit and named internet features
 disabled. This retains outbound routing; add `--network none` for a
 software-only exercise that needs no target connections. The image below
-is the imported private preview. This manual example uses a separate
+is the published beta image. This manual example uses a separate
 container named `opencyber`; the beta guide uses `opencyber-beta`:
 
 ```sh
-BETA_IMAGE=opencyber:0.5.0-private-beta.1-amd64
+BETA_IMAGE=ghcr.io/mitkox/opencyber:1.0.0-beta.1
 docker run -d --name opencyber \
   --cap-drop=ALL \
   --cap-add=NET_RAW --cap-add=NET_ADMIN --cap-add=NET_BIND_SERVICE \

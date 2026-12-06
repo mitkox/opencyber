@@ -5,7 +5,7 @@ The connection examples use the current beta guide's container name,
 container name if you chose a different one. The MCP server ID stays `opencyber`.
 
 How to expose OpenCyber to an agent runtime and enable the CVE-chain PoC
-workflow for the 0.5.0 private pre-production beta. Start with
+workflow for the 1.0.0 beta. Start with
 [BETA_TESTING.md](BETA_TESTING.md) for a software-only exercise. The MCP surface
 is identical everywhere; runtimes differ only in how
 they launch the stdio server and how they surface tools.

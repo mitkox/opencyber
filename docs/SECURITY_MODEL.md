@@ -1,6 +1,6 @@
 # Security model
 
-The 0.5.0 private pre-production beta uses a trusted-client, container-root model. This page states its limits and the controls an operator applies from the host. Start with [BETA_TESTING.md](BETA_TESTING.md) for an owned software-only exercise; hardware integrations are supported for beta use, with device qualification recorded separately.
+The 1.0.0 beta line uses a trusted-client, container-root model. This page states its limits and the controls an operator applies from the host. Start with [BETA_TESTING.md](BETA_TESTING.md) for an owned software-only exercise; hardware integrations are supported for beta use, with device qualification recorded separately.
 
 > OpenCyber Harness provides offensive-security capability, not permission. Use it only against systems you own or are explicitly authorized to test.
 
@@ -36,7 +36,7 @@ no network or capabilities. The following example is a networked software-lab
 profile using the imported image; apply host authorization and egress controls:
 
 ```sh
-BETA_IMAGE=opencyber:0.5.0-private-beta.1-amd64
+BETA_IMAGE=ghcr.io/mitkox/opencyber:1.0.0-beta.1
 docker run -d --name opencyber \
   --cap-drop=ALL \
   --cap-add=NET_RAW --cap-add=NET_ADMIN --cap-add=NET_BIND_SERVICE \
@@ -240,7 +240,7 @@ A workspace volume shared by multiple containers is shared data. File locks seri
 - Base images, Go/Rust tool versions, yq, and nuclei templates are pinned in the Dockerfile. The image records license bundles under `/usr/share/opencyber/licenses/`.
 - The repository and current preview release are private. Repository Read includes all of that release's image/source assets. It cannot enforce separate recipient-specific asset permissions. The maintainer released this unqualified amd64 preview with vendor reviews and license metadata still open; private access does not grant vendor rights or establish qualification. Future GHCR access remains separate from repository access.
 - There is no PyPI publication. Use the preview archive for its bundled toolchain and authenticated source for development. A future qualified registry candidate uses its exact platform digest under the release procedure.
-- A future public 0.5.0 prerelease will use the explicit version reference or an immutable digest and will not advance `latest`, major or minor aliases. Publication and anonymous access remain future gates; see [RELEASE.md](RELEASE.md). Verify supplied attestations rather than assuming private access proves provenance.
+- The published 1.0.0-beta.1 image uses an explicit version reference and does not advance `latest`, major or minor aliases. A beta.2 candidate must be promoted with its own digest and evidence; see [RELEASE.md](RELEASE.md). Verify supplied digests and evidence rather than assuming repository access proves provenance.
 - The image build itself requires network access and executes upstream package repositories and projects. Treat a locally built image as trusted only as far as that build environment is.
 
 ## Residual risks

@@ -9,9 +9,9 @@ the run.
 
 It expects the lab container from ``docs/POC_LAB.md``:
 
-* container ``opencyber-poc-lab`` running the built ``opencyber:0.5.0`` image,
+* container ``opencyber-poc-lab`` running a built beta image,
   or a container with the working tree's ``src/opencyber`` copied to
-  ``/opt/opencyber-050`` (``--mode source``),
+  ``/opt/opencyber-src`` (``--mode source``),
 * ``scripts/poc-lab-target.py`` running on ``127.0.0.1:8099`` in that container,
 * an approval key at ``/run/secrets/opencyber-poc.key`` (lab-only, disposable).
 
@@ -29,6 +29,7 @@ from __future__ import annotations
 import argparse
 from datetime import datetime, timedelta, timezone
 import json
+import os
 from pathlib import Path
 import shlex
 import subprocess
@@ -45,7 +46,7 @@ DEFAULT_SETTINGS: dict[str, str] = {
     "container": "opencyber-poc-lab",
     "workspace": "/workspace",
     "key_file": "/run/secrets/opencyber-poc.key",
-    "source_path": "/opt/opencyber-050",
+    "source_path": "/opt/opencyber-src",
 }
 SETTINGS: dict[str, str] = dict(DEFAULT_SETTINGS)
 
@@ -228,11 +229,13 @@ def run(evidence: Evidence) -> dict[str, Any]:
             "catalog_matches_release": server.get("catalog_matches_release"),
             "catalog_digest": server.get("catalog_digest"),
         }
+        expected_version = os.environ.get("EXPECTED_VERSION", "").strip()
+        version = str(server.get("version", ""))
         evidence.check(
-            "server is the working tree at 0.5.x",
-            str(server.get("version", "")).startswith("0.5."),
-            expected="0.5.x",
-            actual=server.get("version"),
+            "server reports the expected version",
+            bool(version) and (not expected_version or version == expected_version),
+            expected=expected_version or "any declared version",
+            actual=version,
         )
         evidence.check(
             "advertised catalog matches the recorded contract",

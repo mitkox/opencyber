@@ -16,7 +16,7 @@ body:
     attributes:
       label: OpenCyber Harness version
       description: The version reported by `opencyber-doctor --json`, or the image tag.
-      placeholder: "0.5.0"
+      placeholder: "1.0.0-beta.2"
     validations:
       required: true
 
@@ -34,7 +34,7 @@ body:
     attributes:
       label: Release and image identity
       description: For the preview, provide the release tag and image reference/ID from release-manifest.json and docker inspect. For a registry candidate, provide its platform digest. Leave blank for source-only use.
-      placeholder: "v0.5.0-private-beta.1; opencyber:0.5.0-private-beta.1-amd64; sha256:..."
+      placeholder: "ghcr.io/mitkox/opencyber:1.0.0-beta.1; sha256:..."
     validations:
       required: false
 

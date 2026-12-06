@@ -1,26 +1,25 @@
 # PoC lab: test the approval workflow without a real target
 
-The 0.5.0 private pre-production beta includes a synthetic loopback target and a
+The 1.0.0 beta includes a synthetic loopback target and a
 26-check driver for [POC_CHAINS.md](POC_CHAINS.md). It exercises planning,
 authorization, single-use approval, refusal and evidence paths. It does not
 prove a real CVE, assess a production target or qualify hardware.
 
 Start with [BETA_TESTING.md](BETA_TESTING.md) for the basic installation and
 MCP exercise. This lab needs a Linux Docker host, Python 3, the source checkout
-and a selected 0.5.0 image. The published Linux amd64 preview uses source
-`c1201976caf49c45068bb507032aee75e4509e20` and local image
-`opencyber:0.5.0-private-beta.1-amd64`. Import it and extract its source using
-the beta guide first. The preview is unqualified; the lab's synthetic checks
-do not establish production or real-target acceptance.
+and a selected image. The published Linux amd64 beta is
+`ghcr.io/mitkox/opencyber:1.0.0-beta.1`; a local `opencyber:1.0.0-beta.2` build
+is the next candidate. The beta is unqualified; the lab's synthetic checks do
+not establish production or real-target acceptance.
 
 ## One-command check
 
-From the extracted `source-c120197/opencyber` directory, use the imported
-preview directly. Do not rebuild it for this check:
+From the source checkout, use the published image directly. Do not rebuild it
+for this check:
 
 ```sh
 mkdir -p ../opencyber-beta-evidence
-bash scripts/poc-lab-image.sh opencyber:0.5.0-private-beta.1-amd64 \
+bash scripts/poc-lab-image.sh ghcr.io/mitkox/opencyber:1.0.0-beta.1 \
   ../opencyber-beta-evidence/poc-lab.json
 ```
 
@@ -66,7 +65,7 @@ docker run -d --name opencyber-poc-lab --no-healthcheck --network none \
   --tmpfs /root/.local/share --tmpfs /root/.nxc --tmpfs /root/.msf4 \
   -e OPENCYBER_STRICT_CATALOG=1 \
   -e OPENCYBER_APPROVAL_KEY_FILE=/run/secrets/opencyber-poc.key \
-  opencyber:0.5.0
+  opencyber:1.0.0-beta.2
 
 docker cp scripts/poc-lab-target.py opencyber-poc-lab:/tmp/target.py
 docker exec opencyber-poc-lab sh -c \
@@ -78,7 +77,7 @@ docker exec opencyber-poc-lab opencyber-mcp --self-test
 ```
 
 The fixture response is `FixtureApp 1.4.2`. The self-test must report version
-`0.5.0`, 256 tools in full mode and a matching catalog. If the fixture is still
+`1.0.0-beta.2`, 253 tools in full mode and a matching catalog. If the fixture is still
 starting, repeat its bounded `curl` check before connecting the client.
 
 Configure the client to launch:

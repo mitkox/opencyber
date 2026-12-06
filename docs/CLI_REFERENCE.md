@@ -4,7 +4,7 @@ The connection examples use the current beta guide's container name,
 `opencyber-beta`. Complete [beta setup](BETA_TESTING.md) first; substitute your
 container name if you chose a different one. The MCP server ID stays `opencyber`.
 
-Flags, output behavior, and exit codes for the 0.5.0 private pre-production beta. New testers should begin with [BETA_TESTING.md](BETA_TESTING.md); this page is the lookup reference.
+Flags, output behavior, and exit codes for the 1.0.0 beta. New testers should begin with [BETA_TESTING.md](BETA_TESTING.md); this page is the lookup reference.
 
 ## Conventions
 
@@ -249,7 +249,7 @@ Hardware-aware launcher. Builds the hardened `docker run` line and starts a deta
 | Flag | Effect |
 | --- | --- |
 | `--profile NAME` | Select a profile. Default: `software`. |
-| `--image IMAGE` | Image reference. Default: `opencyber:0.5.0`. |
+| `--image IMAGE` | Image reference. Default: `opencyber:1.0.0-beta.2`. |
 | `--name NAME` | Container name. Default: `opencyber`. |
 | `--volume NAME` | Workspace volume. Default: `opencyber-workspace`. |
 | `--device PATH` | Add a device. Repeatable; the path must exist on the host. |
@@ -279,7 +279,7 @@ Move an image across an airgap with a checksum and release manifest. It uses no 
 | `export` | `docker save` the image, write `<archive>.sha256` and `release.json`, and copy docs, notices, and a local `sbom/` directory when present. |
 | `verify` | Check the archive checksum and required files. Does not establish provenance. |
 | `import` | Verify, `docker load`, and run `opencyber-doctor --quiet` against the loaded image. |
-| `--image IMAGE` | Image to export. Default: `opencyber:0.5.0`. |
+| `--image IMAGE` | Image to export. Default: `opencyber:1.0.0-beta.2`. |
 | `--output DIR` | Export destination. Default: `opencyber-airgap`. |
 | `--input DIR` | Source for `verify` and `import`. Default: `opencyber-airgap`. |
 | `--force` | Overwrite an existing export archive. |
@@ -298,7 +298,7 @@ A doctor failure during import prints `doctor failed after import; do not deploy
 
 | Flag | Effect |
 | --- | --- |
-| `--version VERSION` | Release to install. Default: `0.5.0`; must match `X.Y.Z`. |
+| `--version VERSION` | Release to install. Default: `1.0.0-beta.2`; must match `X.Y.Z` or `X.Y.Z-prerelease`. |
 | `--digest SHA256` | Pin by digest, `sha256:` plus 64 lowercase hex characters. |
 | `--uninstall` | Remove the installer-managed container. |
 | `--purge-workspace` | With `--uninstall`, also remove the managed workspace volume. |
@@ -362,7 +362,7 @@ Dispatches `build-candidate.yml` for the current Git ref. It validates and stage
 | Workflow dispatched | `0` |
 | Dirty worktree, repository other than `ghcr.io/mitkox/opencyber`, or `gh` absent | `1` |
 
-Arguments default to `ghcr.io/mitkox/opencyber` and `0.5.0`.
+Arguments default to `ghcr.io/mitkox/opencyber` and `1.0.0-beta.2`.
 
 ### Candidate and evidence scripts
 
@@ -378,12 +378,11 @@ provides their required order and trusted inputs.
 | `python scripts/promote-images.py RECORDS OUTPUT` | Workflow-only digest promotion using the frozen platform receipt list and GitHub environment. Does not rebuild images. |
 | `python scripts/promote-images.py finalize IMAGE:VERSION DIGEST` | Finalize an explicit `X.Y.Z` reference only; a changed existing digest is refused. Moving aliases are invalid. |
 
-A hardware bundle is optional for 0.5.0. Omission records device qualification
+A hardware bundle is optional for this beta. Omission records device qualification
 as `not_qualified`; hardware integrations remain supported for beta use. A
 submitted bundle must still pass its complete validation. Native software,
 source, licensing and vulnerability gates still
-apply to private beta images. Public acceptance remains required before a
-future public release.
+apply to beta images. Public acceptance remains required before a stable release.
 
 ### `scripts/check-version-consistency.py`
 

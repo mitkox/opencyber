@@ -28,13 +28,13 @@
 #     --tmpfs /root/.config --tmpfs /root/.cache \
 #     --tmpfs /root/.local/share --tmpfs /root/.nxc --tmpfs /root/.msf4 \
 #     -v opencyber-workspace:/workspace \
-#     ghcr.io/mitkox/opencyber:0.5.0
+#     ghcr.io/mitkox/opencyber:1.0.0-beta.2
 #
 # The /root/.config and /root/.cache tmpfs mounts are required under a read-only
 # rootfs: Chromium's crashpad handler aborts with
 # "chrome_crashpad_handler: --database is required" and browser tools fail.
 
-FROM --platform=$BUILDPLATFORM golang:1.27.3-bookworm@sha256:972b4110ba0f47539a975c31e52c64765e1ff19f2d74469ae4a595c6676e80a5 AS go-tools
+FROM --platform=$BUILDPLATFORM golang:1.27.4-bookworm@sha256:ce59b41415e2524ae99926fe1f37ce48ba8c194dcbd2a56a65436cdcefa2bd34 AS go-tools
 
 ARG TARGETOS
 ARG TARGETARCH
@@ -125,7 +125,7 @@ RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache
       CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -o "/out/rebuilt/$out" "$pkg"; \
     done
 
-FROM --platform=$TARGETPLATFORM rust:1.99-bookworm@sha256:48b7f435b8fc6378ce43b44f15e3a47fd8919b2825f835c39bd4bd3da50af5b8 AS rust-tools
+FROM --platform=$TARGETPLATFORM rust:1.99-bookworm@sha256:e6f2cff35d0f309acf8433b4f05878ed77092602c5065cc81801177da0bb3a9c AS rust-tools
 
 ARG X8_VERSION=4.3.2
 ARG PWNINIT_VERSION=3.3.3
@@ -148,7 +148,7 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry --mount=type=cache,targe
     && if [ -d /usr/local/cargo/git ]; then tar -czf /out/sources/rust-git.tar.gz -C /usr/local/cargo git; fi \
     && cd /usr/local/cargo/bin && sha256sum x8 pwninit > /out/sources/binaries.sha256
 
-FROM --platform=$TARGETPLATFORM debian:bookworm@sha256:268fb24c39bca92d326dd83ea3abebe4a3f7751c804ffef23bb6d857dd343ff8 AS hashpump-tools
+FROM --platform=$TARGETPLATFORM debian:bookworm@sha256:1d04200c2ece1d4d75a2a6f8e11ebce7d86a2ae28b34bb2c9cbb3ee9f4953e75 AS hashpump-tools
 
 ARG HASHPUMP_COMMIT=b822764fa71209858c91378736d43d082c674e96
 
@@ -165,7 +165,7 @@ RUN apt-get update \
     && tar --exclude=.git --exclude=hashpump/hashpump --exclude='*.o' -czf /out/sources/hashpump.tar.gz -C /src hashpump \
     && cd /out && sha256sum hashpump > /out/sources/binaries.sha256
 
-FROM --platform=$BUILDPLATFORM debian:bookworm@sha256:268fb24c39bca92d326dd83ea3abebe4a3f7751c804ffef23bb6d857dd343ff8 AS seclists-assets
+FROM --platform=$BUILDPLATFORM debian:bookworm@sha256:1d04200c2ece1d4d75a2a6f8e11ebce7d86a2ae28b34bb2c9cbb3ee9f4953e75 AS seclists-assets
 ARG SECLISTS_VERSION=2026.1
 RUN apt-get update && apt-get install -y --no-install-recommends python3 \
     && rm -rf /var/lib/apt/lists/*
@@ -187,7 +187,7 @@ ARG DEBIAN_FRONTEND=noninteractive
 ARG TARGETARCH
 # Release version. Keep in sync with src/opencyber/__init__.py;
 # scripts/check-version-consistency.py enforces this.
-ARG OPENCYBER_VERSION=1.0.0-beta.1
+ARG OPENCYBER_VERSION=1.0.0-beta.2
 # Optional offline CVE index. Empty keeps the image smaller; set to e.g.
 # "2024 2025 2026" to bake NVD-derived records into oc_cve_lookup.
 ARG OPENCYBER_CVE_YEARS=""
@@ -395,15 +395,23 @@ RUN gem update net-imap --no-document \
     && ruby -rzlib -e "puts Zlib::VERSION"
 
 # Ghidra's optional server bundle and crypto library: drop the unused server
-# netty jars and replace the vulnerable Bouncy Castle jar with the fixed release.
-RUN rm -rf /usr/share/ghidra/Ghidra/Features/GhidraServer/data/yajsw-stable-13.18/lib/core/netty \
-    && curl -fsSL -o /tmp/bcprov-jdk18on-1.85.jar \
-        https://repo1.maven.org/maven2/org/bouncycastle/bcprov-jdk18on/1.85/bcprov-jdk18on-1.85.jar \
-    && echo "20af26bf6060bb8005cc2389916812c1e0e998dc48d2ced7131b89461b54cff7  /tmp/bcprov-jdk18on-1.85.jar" | sha256sum -c - \
-    && mv /usr/share/ghidra/Ghidra/Framework/Generic/lib/bcprov-jdk18on-1.84.jar /tmp/bcprov-jdk18on-1.84.jar \
-    && cp /tmp/bcprov-jdk18on-1.85.jar /usr/share/ghidra/Ghidra/Framework/Generic/lib/bcprov-jdk18on-1.85.jar \
-    && rm /tmp/bcprov-jdk18on-1.84.jar /tmp/bcprov-jdk18on-1.85.jar \
-    && rm -f /usr/share/zaproxy/plugin/network-beta-0.25.0.zap
+# netty jars. Ghidra 12.2 in current Kali rolling already ships Bouncy Castle
+# 1.86, which is newer than the fixed 1.85 release; replace 1.84 only when the
+# package still carries it so the image never downgrades the library.
+RUN set -eu; \
+    rm -rf /usr/share/ghidra/Ghidra/Features/GhidraServer/data/yajsw-*/lib/core/netty; \
+    lib=/usr/share/ghidra/Ghidra/Framework/Generic/lib; \
+    if [ -e "$lib/bcprov-jdk18on-1.84.jar" ]; then \
+      curl -fsSL -o /tmp/bcprov-jdk18on-1.85.jar \
+        https://repo1.maven.org/maven2/org/bouncycastle/bcprov-jdk18on/1.85/bcprov-jdk18on-1.85.jar; \
+      echo "20af26bf6060bb8005cc2389916812c1e0e998dc48d2ced7131b89461b54cff7  /tmp/bcprov-jdk18on-1.85.jar" | sha256sum -c -; \
+      rm -f "$lib/bcprov-jdk18on-1.84.jar"; \
+      cp /tmp/bcprov-jdk18on-1.85.jar "$lib/bcprov-jdk18on-1.85.jar"; \
+      rm -f /tmp/bcprov-jdk18on-1.85.jar; \
+    else \
+      echo "Ghidra ships Bouncy Castle newer than 1.84; no replacement needed"; \
+    fi; \
+    rm -f /usr/share/zaproxy/plugin/network-beta-0.25.0.zap
 
 # Kali adds file capabilities to Nmap. They can exceed a hardened container's
 # bounding set and make exec fail with EPERM, even for --version. The launcher
@@ -429,13 +437,18 @@ RUN chmod 0755 /usr/local/bin/wpscan
 # Prowler 5.45's published pyproject uses a uv override for PyMongo 4.18.2:
 # Huawei SDK's wheel still pins 4.15.1 and only consumes its bson types. pip
 # ignores uv overrides. Use the compatible 4.18.3 security patch explicitly.
-RUN python3 -m venv --system-site-packages /opt/opencyber-analysis \
+# kube-hunter 0.6.8 still needs netifaces, which has no wheel for Python 3.13
+# and would require a compiler and 3.13 headers. Keep that optional adapter on
+# the distro interpreter with system packages, where Kali supplies netifaces;
+# the server and analysis environments stay on the supported 3.13 interpreter.
+RUN python3.13 -m venv /opt/opencyber-analysis \
     && /opt/opencyber-analysis/bin/python -m pip install --no-cache-dir --upgrade pip==26.2.2 \
     && /opt/opencyber-analysis/bin/python -m pip install --no-cache-dir \
         angr==10.0.0 \
         volatility3==2.28.0 \
+        bitstring==4.3.1 \
     && /opt/opencyber-analysis/bin/python -m pip uninstall -y pyxdia \
-    && python3 -m venv --system-site-packages /opt/opencyber-checkov \
+    && python3.13 -m venv /opt/opencyber-checkov \
     && /opt/opencyber-checkov/bin/python -m pip install --no-cache-dir --upgrade pip==26.2.2 \
     && /opt/opencyber-checkov/bin/python -m pip install --no-cache-dir checkov==3.3.20 \
     && python3 -m venv --system-site-packages /opt/opencyber-kube-hunter \
@@ -499,9 +512,9 @@ COPY docs ./docs
 COPY packaging ./packaging
 COPY src ./src
 
-RUN python3 -m venv --system-site-packages /opt/opencyber-venv \
-    && /opt/opencyber-venv/bin/python -m pip install --no-cache-dir --upgrade pip==26.2.2 \
-    && /opt/opencyber-venv/bin/python -m pip install --no-cache-dir --upgrade "mcp==2.3.0" "pycparser==3.0" playwright==1.64.1 \
+RUN python3.13 -m venv /opt/opencyber-venv \
+    && /opt/opencyber-venv/bin/python -m pip install --no-cache-dir --upgrade pip==26.2.2 "setuptools>=77" \
+    && /opt/opencyber-venv/bin/python -m pip install --no-cache-dir --upgrade "mcp==2.3.0" "pycparser==3.0" playwright==1.65.1 requests==2.34.2 \
     && /opt/opencyber-venv/bin/python -m pip install --no-cache-dir --no-deps --no-build-isolation /opt/opencyber \
     && pyver="$(/opt/opencyber-venv/bin/python -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")')" \
     && printf '%s\n' "/opt/opencyber-analysis/lib/python${pyver}/site-packages" \

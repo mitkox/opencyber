@@ -1,7 +1,7 @@
 # Tool result contracts
 
 Every OpenCyber MCP tool returns the same contract block alongside its
-tool-specific result in the 0.5.0 private pre-production beta. Read `ok`, coverage
+tool-specific result in the 1.0.0 beta. Read `ok`, coverage
 and remediation before using the payload. Tool-specific keys such as `success`
 on executable-backed tools and `status`/`reason` on PoC results have their own
 meaning; `success` describes the child exit status.
@@ -15,7 +15,7 @@ in [ERRORS.md](ERRORS.md) and the limits in [LIMITS.md](LIMITS.md).
 ```json
 {
   "ok": true,
-  "contract": {"schema_version": 1, "contract_schema_version": 1, "tool": "oc_nmap", "server_version": "0.5.0"},
+  "contract": {"schema_version": 1, "contract_schema_version": 1, "tool": "oc_nmap", "server_version": "1.0.0-beta.2"},
   "coverage": {"status": "complete", "examined": null, "total": null, "exhausted": null, "next_offset": null},
   "limitations": [],
   "provenance": {"untrusted_content": true, "source": "target"},

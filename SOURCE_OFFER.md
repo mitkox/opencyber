@@ -16,13 +16,13 @@ required to provide under those licenses. This offer is valid for at least three
 years from the date the applicable image version was last distributed.
 Any longer period required by an applicable component license remains in effect.
 
-During the private beta, request the corresponding source bundle from
-[tech@mitkox.com](mailto:tech@mitkox.com), or open an issue in the private
-[repository](https://github.com/mitkox/opencyber/issues) if you have access, with:
+During the beta, request the corresponding source bundle from
+[tech@mitkox.com](mailto:tech@mitkox.com), or open an issue in the public
+[repository](https://github.com/mitkox/opencyber/issues), with:
 
 - the title `Corresponding source request`;
-- the image reference and immutable identity (the private preview's image ID,
-  or a qualified registry image's digest);
+- the image reference and immutable identity (the published beta image ID or
+  digest, or a qualified registry image's digest);
 - the requested component or source package;
 - whether electronic delivery is sufficient.
 
@@ -30,63 +30,47 @@ Electronic delivery is provided without charge. If physical media is requested
 and legally required, the maintainers may charge no more than the reasonable
 cost of performing that distribution.
 
-Where an applicable license extends this offer to any third party, private
-repository membership or a beta invitation is not required to request that
-source. Initial beta access controls do not restrict recipients' rights under
-the licenses of the components they receive.
+Where an applicable license extends this offer to any third party, repository
+access or a beta invitation is not required to request that source. Beta access
+controls do not restrict recipients' rights under the licenses of the
+components they receive.
 
-## Published private preview source
+## Published beta source
 
-Invited repository readers can obtain the exact source and image bundle from
-[v0.5.0-private-beta.1](https://github.com/mitkox/opencyber/releases/tag/v0.5.0-private-beta.1).
-Download all 38 assets, about 13.3 GB, while connected and carry the complete
-directory for airgapped use:
+The complete first-party source for the public beta is the public Git
+repository at the tag being distributed. The
+[v1.0.0-beta.1 release](https://github.com/mitkox/opencyber/releases/tag/v1.0.0-beta.1)
+carries the image metadata, SBOM, scan results, checksums and recorded license
+evidence:
 
 ```sh
-gh auth login
-gh release download v0.5.0-private-beta.1 \
+git clone https://github.com/mitkox/opencyber.git
+git -C opencyber checkout v1.0.0-beta.1
+gh release download v1.0.0-beta.1 \
   --repo mitkox/opencyber --dir opencyber-beta
 ```
 
-`opencyber-source-c120197.tar.gz` is the complete first-party source snapshot
-for commit `c1201976caf49c45068bb507032aee75e4509e20`; it is separate from the
-captured third-party corresponding source. The latter is supplied as
-`opencyber-0.5.0-private-beta.1-corresponding-source.tar.gz.part-000` through
-`.part-007`. From the downloaded directory, the supplied helper verifies the
-bundle, imports/checks the image offline and optionally assembles that source:
+The release assets are connected-download evidence, not an image archive. The
+image is public at `ghcr.io/mitkox/opencyber:1.0.0-beta.1`. Third-party
+corresponding source is supplied on request through the process above; a source
+checkout alone does not cover every bundled component.
 
-```sh
-cd opencyber-beta
-bash beta-import.sh --assemble-source
-```
-
-Use [docs/AIRGAP.md](docs/AIRGAP.md) for prerequisites and the verification-only
-option. `SHA256SUMS` covers the parts and metadata; `ASSEMBLED-SHA256SUMS` covers
-the complete image and corresponding-source archives. Retain the source
-manifest, notices, SBOMs and actual license-gate report with the bundle. The
-captured source matched 1,428 components and 3,717 artifacts against the tested
-amd64 image. This records source matching, not completion of the remaining
-license metadata or Oracle/PDB vendor reviews; those vendor components are removed from the public beta image.
-
-This private preview uses local image tag
-`opencyber:0.5.0-private-beta.1-amd64`; `release-manifest.json` records its image
-ID `sha256:a059c5ecd9d59489f8f99039dd237910a9c90b38a575aab58e2e7b8606344e8a`.
-No published registry digest is required to request its source. The preview is
-unqualified; private access does not waive third-party obligations. Its source
-is supplied under each component's original terms, with no added vendor
-agreement or repository-membership condition on separately licensed source
-rights. Use the contact above if you hold a source entitlement without private
-repository access.
+The public beta image is unqualified; repository access does not waive
+third-party obligations. Its source is supplied under each component's original
+terms, with no added vendor agreement or repository-access condition on
+separately licensed source rights. The earlier
+[v0.5.0-private-beta.1](https://github.com/mitkox/opencyber/releases/tag/v0.5.0-private-beta.1)
+archive remains frozen and is not the current delivery.
 
 ## Source capture and qualified releases
 
-- Harness source and build scripts are available to invited testers in this
-  private repository. Its Apache-2.0 license remains in effect.
+- Harness source and build scripts are available in this public repository. Its
+  Apache-2.0 license remains in effect.
 - A qualified beta candidate must be accompanied by its captured
   corresponding-source payloads, checksummed manifests, SBOMs and license bundle. Obtain them from the
   maintainer with the candidate receipt; a source checkout alone does not cover
   every bundled component. Unresolved source or license obligations block
-  qualification and public promotion. Their presence in a private preview does
+  qualification and public promotion. Their presence in the published beta does
   not resolve them or confer a redistribution grant.
 - Nmap, Ncat, Ndiff, Nping and the bundled Nmap scripts require the exact
   applicable license and source coverage. Include the Kali source package,

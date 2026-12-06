@@ -1,6 +1,6 @@
 # Architecture
 
-How the 0.5.0 private pre-production beta is put together: components, tool registration and counting, process model, storage layout, and the trust boundary. Start with [beta testing](BETA_TESTING.md) to use the harness; this page explains its internals.
+How the 1.0.0 beta is put together: components, tool registration and counting, process model, storage layout, and the trust boundary. Start with [beta testing](BETA_TESTING.md) to use the harness; this page explains its internals.
 
 > This document describes the runtime that provides offensive-security capability. Use it only against systems you own or are explicitly authorized to assess.
 
@@ -171,7 +171,7 @@ The workspace root is `/workspace` by default and can be overridden with `OPENCY
         runs/                            per-run result, output, transcript, evidence
 ```
 
-Creation is atomic: the server builds a temporary engagement directory, writes `engagement.json`, and renames the directory into place. Path resolution rejects symlinked engagement roots, unknown IDs, and any path that resolves outside the engagement. `engagement.json` is protected from workspace write and delete operations; there is no engagement close or delete tool in 0.5.0. Result retention is off by default in content terms: `.opencyber/results/` holds an index unless `OPENCYBER_RESULT_RETENTION=full`, and the per-result digest exists regardless. The whole `poc/` subtree is likewise server-managed: workspace writes and deletes refuse it, and authorization, approval, chain, spec, code, and run records are written by their owning modules with atomic replaces.
+Creation is atomic: the server builds a temporary engagement directory, writes `engagement.json`, and renames the directory into place. Path resolution rejects symlinked engagement roots, unknown IDs, and any path that resolves outside the engagement. `engagement.json` is protected from workspace write and delete operations; there is no engagement close or delete tool in 1.0.0-beta.2. Result retention is off by default in content terms: `.opencyber/results/` holds an index unless `OPENCYBER_RESULT_RETENTION=full`, and the per-result digest exists regardless. The whole `poc/` subtree is likewise server-managed: workspace writes and deletes refuse it, and authorization, approval, chain, spec, code, and run records are written by their owning modules with atomic replaces.
 
 HTTP session state is replaced atomically with a temporary file and rename. History is appended line by line as JSONL. Audit events are appended under a file lock and include the previous event's hash. Retained-result updates, pruning and reads use a cross-process lock; corrupt indexes or symlinked retained records are refused. PoC approvals are revalidated and durably consumed under a lock before executor launch, so an interrupted attempt cannot reuse its approval.
 

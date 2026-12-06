@@ -5,7 +5,7 @@ name: Publish qualified prerelease
       version:
         description: Qualified prerelease version; dispatch against its annotated tag
         required: true
-        default: 1.0.0-beta.1
+        default: 1.0.0-beta.2
         type: string
       candidate_run_id:
         description: Successful build-candidate workflow run ID
@@ -92,7 +92,7 @@ jobs:
         registry: ghcr.io
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}
-    - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532
+    - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab
     - name: Validate both candidates and publish anonymous source downloads
       run: |
         sudo apt-get update && sudo apt-get install -y skopeo
@@ -174,7 +174,7 @@ jobs:
           runner: ubuntu-24.04
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-    - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532
+    - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab
     - name: Verify anonymous signatures, provenance and native runtime
       run: |
         sudo apt-get update && sudo apt-get install -y skopeo
