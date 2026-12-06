@@ -14,7 +14,7 @@ permissions:
   contents: read
 env:
   REGISTRY: ghcr.io
-  STAGING_NAME: mitkox/opencyber-beta-candidates
+  STAGING_NAME: mitkox/opencyber-beta-candidates-v2
 jobs:
   quality:
     uses: ./.github/workflows/ci.yml
