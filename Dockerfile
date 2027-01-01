@@ -125,7 +125,7 @@ RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache
       CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -o "/out/rebuilt/$out" "$pkg"; \
     done
 
-FROM --platform=$TARGETPLATFORM rust:1.99-bookworm@sha256:e6f2cff35d0f309acf8433b4f05878ed77092602c5065cc81801177da0bb3a9c AS rust-tools
+FROM --platform=$TARGETPLATFORM rust:1.101-bookworm@sha256:2c873f08f668851095c2df73442a1a3097ba696d5a3ad46b05b52b69cf6b2e19 AS rust-tools
 
 ARG X8_VERSION=4.3.2
 ARG PWNINIT_VERSION=3.3.3
